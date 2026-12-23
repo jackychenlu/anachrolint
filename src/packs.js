@@ -51,6 +51,9 @@ export function resolveModule(pack, specifier) {
   return null;
 }
 
+/** True for the library itself, false for its add-ons. */
+export const isCore = (path) => path === '' || /^build\//.test(path);
+
 /** Walks the `extends` chain that the pack declares for a type. */
 export function isA(pack, type, wanted) {
   for (let t = type, i = 0; t && i < 20; i++) {

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { extract, isSupported } from './extract.js';
 import { checkFacts } from './match.js';
-import { loadPacks, resolveModule } from './packs.js';
+import { isCore, loadPacks, resolveModule } from './packs.js';
 import { ProjectVersions } from './project.js';
 import { parseSource, scanScript } from './scan-js.js';
 import { parseVersion } from './version.js';
@@ -30,11 +30,13 @@ function ignoresIn(text) {
 /** Collects the facts of one file for one pack. Throws when the code cannot be parsed. */
 export function scanText(file, text, pack, parts = extract(file, text)) {
   const facts = [];
-  const versions = new Set();
+  /** Version named by the file -> whether it belongs to the library itself or only to an add-on. */
+  const versions = new Map();
   let usesLibrary = false;
   const note = (found, reference) => {
-    const version = found.version ?? (found.path === '' || found.path.startsWith('build/') ? vendoredVersion(pack, file, reference) : null);
-    if (version) versions.add(version);
+    const version = normalizeVersion(pack, found.version ?? (isCore(found.path) ? vendoredVersion(pack, file, reference) : null));
+    if (version) versions.set(version, versions.get(version) || isCore(found.path));
+    return found.version && version;
   };
 
   const shader = (value, line) =>
@@ -51,8 +53,8 @@ export function scanText(file, text, pack, parts = extract(file, text)) {
     const found = resolveModule(pack, src);
     if (!found) continue;
     usesLibrary = true;
-    note(found, src);
-    facts.push({ kind: 'module', path: found.path, line, column, text: src, guarded: false });
+    const version = note(found, src);
+    facts.push({ kind: 'module', path: found.path, version, line, column, text: src, guarded: false });
   }
   for (const part of parts.scripts) {
     if (part.shaderText !== undefined) {
@@ -62,16 +64,24 @@ export function scanText(file, text, pack, parts = extract(file, text)) {
     part.program ??= parseSource(part.code, part);
     const scan = scanScript(part.code, part, pack, part.program);
     usesLibrary ||= scan.usesLibrary;
-    scan.versions.forEach((v) => versions.add(v));
+    scan.versions.forEach((core, v) => versions.set(v, versions.get(v) || core));
     for (const f of scan.facts) facts.push({ ...f, line: f.line + part.line - 1, column: f.line === 1 ? f.column + part.column : f.column });
   }
   // Without the library in sight a method name proves nothing, but shader text still does.
-  return { facts: usesLibrary ? facts : facts.filter((f) => f.kind === 'text'), versions: [...versions], usesLibrary };
+  const main = [...versions].filter(([, core]) => core).map(([v]) => v);
+  return { facts: usesLibrary ? facts : facts.filter((f) => f.kind === 'text'), versions: main.length ? main : [...versions.keys()], usesLibrary };
 }
 
 /** Cheap test that saves parsing files which cannot matter for a pack. */
 function mayMatter(pack, text) {
   return pack.mentionsRegex.test(text) || pack.rules.some((r) => r.match.some((m) => m.text && new RegExp(m.text).test(text)));
+}
+
+/** Bundler output contains the library itself and nobody edits it by hand. */
+function looksGenerated(file, text) {
+  if (!/\.[mc]?js$/i.test(file) || text.length < 5000) return false;
+  const code = text.replace(/(["'`])[\w+/=,;:. -]{500,}\1/g, '');
+  return code.length / code.split('\n').length > 300;
 }
 
 /** Reads the version out of a copy of the library that is checked in beside a page. */
@@ -88,6 +98,7 @@ function vendoredVersion(pack, file, reference) {
 
 /** `128` in `r128` style CDN paths means 0.128.0 for libraries that count that way. */
 function normalizeVersion(pack, version) {
+  if (!version) return null;
   if (/^[rv]?\d+$/.test(version) && pack.revisionPrefix) return `${pack.revisionPrefix}${version.replace(/^[rv]/, '')}.0`;
   return parseVersion(version) ? version : null;
 }
@@ -99,15 +110,17 @@ function normalizeVersion(pack, version) {
  */
 export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), versions = {} } = {}) {
   const project = new ProjectVersions(root);
-  const report = { findings: [], versions: [], unversioned: [], unreadable: [], checked: 0 };
+  const report = { findings: [], versions: [], unversioned: [], unreadable: [], generated: [] };
   const seenVersions = new Map();
 
   const texts = files.filter(isSupported).map((file) => ({ file, text: fs.readFileSync(file, 'utf8'), parts: null }));
+  for (const entry of texts) if (looksGenerated(entry.file, entry.text)) report.generated.push({ file: entry.file });
+  const skipped = new Set(report.generated.map((g) => g.file));
   for (const pack of packs.filter((p) => p.language === 'javascript')) {
     const scans = [];
     for (const entry of texts) {
       const { file, text } = entry;
-      if (!mayMatter(pack, text)) continue;
+      if (skipped.has(file) || !mayMatter(pack, text)) continue;
       try {
         entry.parts ??= extract(file, text);
         const scan = scanText(file, text, pack, entry.parts);
@@ -125,15 +138,14 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
       const dir = path.dirname(path.resolve(scan.file));
       let found = null;
       if (versions[pack.library]) found = { version: versions[pack.library], from: '--lib' };
-      else if (scan.versions.length === 1) found = { version: normalizeVersion(pack, scan.versions[0]), from: 'the page itself' };
-      else found = project.resolve(dir, pack.packages) ?? nearestPage(pages, dir, pack);
+      else if (scan.versions.length === 1) found = { version: scan.versions[0], from: 'the page itself' };
+      else found = project.resolve(dir, pack.packages) ?? nearestPage(pages, dir);
 
       if (!found?.version) {
         if (scan.usesLibrary) report.unversioned.push({ file: scan.file, library: pack.library });
         continue;
       }
       if (scan.usesLibrary) {
-        report.checked++;
         const key = `${pack.library}@${found.version} ${found.from}`;
         const entry = seenVersions.get(key) ?? { library: pack.library, version: found.version, from: found.from, files: 0 };
         entry.files++;
@@ -141,7 +153,7 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
       }
       const ignored = ignoresIn(scan.text);
       for (const finding of checkFacts(pack, found.version, scan.facts)) {
-        if (!ignored(finding)) report.findings.push({ file: scan.file, library: pack.library, version: found.version, ...finding });
+        if (!ignored(finding)) report.findings.push({ file: scan.file, library: pack.library, ...finding });
       }
     }
   }
@@ -149,12 +161,11 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
   return report;
 }
 
-function nearestPage(pages, dir, pack) {
+function nearestPage(pages, dir) {
   for (let d = dir; ; d = path.dirname(d)) {
     const here = new Set(pages.filter((p) => p.dir === d).map((p) => p.version));
     if (here.size === 1) {
-      const [only] = here;
-      const version = only && normalizeVersion(pack, only);
+      const [version] = here;
       return version && { version, from: 'HTML page' };
     }
     if (here.size > 1 || d === path.dirname(d)) return null;

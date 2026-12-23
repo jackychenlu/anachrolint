@@ -1,5 +1,5 @@
 import { parse } from '@babel/parser';
-import { lookup, resolveModule } from './packs.js';
+import { isCore, lookup, resolveModule } from './packs.js';
 
 /**
  * Turns JavaScript or TypeScript into "facts": which parts of a library the
@@ -7,7 +7,7 @@ import { lookup, resolveModule } from './packs.js';
  * scanner for another language only has to produce the same facts.
  *
  * Fact shapes (all have line, column, text, guarded):
- *   { kind: 'module', path }                 a file inside the library is loaded
+ *   { kind: 'module', path, version }        a file inside the library is loaded
  *   { kind: 'symbol', module, path }         `Geometry`, `Geom.Point`, `Object3D.DefaultUp`
  *   { kind: 'member', owner, sure, name, args }   property or method on an instance
  *   { kind: 'option', owner, sure, key }     key of an object passed to a constructor or method
@@ -94,21 +94,23 @@ class Scope {
  * @param {{ts?: boolean, jsx?: boolean}} syntax
  * @param {ReturnType<import('./packs.js').preparePack>} pack
  * @param {object} [program] parsed code, when several packs look at the same file
- * @returns {{facts: object[], usesLibrary: boolean, versions: string[]}}
+ * @returns {{facts: object[], usesLibrary: boolean, versions: Map<string, boolean>}} versions named in URLs, true for the main entry
  */
 export function scanScript(code, syntax, pack, program = parseSource(code, syntax)) {
   const facts = [];
-  const versions = new Set();
+  const versions = new Map();
   const contexts = new Map();
   let usesLibrary = false;
   let usesCompanion = false;
 
+  /** Names a script adds to the library itself: `THREE.OrbitControls = OrbitControls`. */
+  const attached = new Set();
   const companion = pack.companions.map((p) => new RegExp(p));
   const library = (specifier) => {
     const found = resolveModule(pack, specifier);
     if (found) {
       usesLibrary = true;
-      if (found.version) versions.add(found.version);
+      if (found.version) versions.set(found.version, versions.get(found.version) || isCore(found.path));
     } else if (companion.some((c) => c.test(specifier))) {
       usesLibrary = true;
       usesCompanion = true;
@@ -217,6 +219,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         for (const d of node.declarations) bindPattern(d.id, scope, d.init, { scope, cls: thisClass }, node.kind === 'var');
         break;
       case 'AssignmentExpression':
+        if (isMember(node.left) && pack.globals.includes(nameOf(node.left.object)) && memberName(node.left)) attached.add(memberName(node.left));
         if (node.operator === '=' || node.operator === '??=' || node.operator === '||=') assignments.push({ node, ctx });
         break;
       case 'CallExpression':
@@ -440,12 +443,39 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
   function isGuarded(fact, guards) {
     const name = fact.name ?? fact.key ?? fact.path?.split('.').at(-1);
     const receiver = fact.kind === 'member' && fact.text.slice(0, -name.length - 1);
-    return guards.some((g) => {
-      if (/revision|version/i.test(g)) return true;
-      if (/['"`][\w$]+['"`]\s+in\s/.test(g)) return true;
-      if (receiver && new RegExp(`typeof\\s+${escape(receiver)}\\.|${escape(receiver)}\\.\\w+\\s*[!=]==?\\s*(undefined|void)`).test(g)) return true;
-      return name && new RegExp(`[.\\['"]${name.replace(/\$/g, '\\$')}\\b`).test(g);
-    });
+    return guards.some((g) => g.everything || g.names.has(name) || g.receivers.has(receiver));
+  }
+
+  /** What a condition finds out about availability: `typeof a.b`, `a.b !== undefined`, `'b' in a`, `REVISION > 150`. */
+  function availability(test) {
+    const found = { everything: false, names: new Set(), receivers: new Set() };
+    const probe = (node, aboutReceiver) => {
+      node = unwrap(node);
+      if (isMember(node) && memberName(node)) {
+        found.names.add(memberName(node));
+        if (aboutReceiver) found.receivers.add(textOf(node.object));
+      }
+    };
+    const isNothing = (n) => n.type === 'NullLiteral' || nameOf(n) === 'undefined' || (n.type === 'UnaryExpression' && n.operator === 'void');
+    const visit = (raw) => {
+      const node = unwrap(raw);
+      if (!node) return;
+      if (node.type === 'LogicalExpression') return visit(node.left), visit(node.right);
+      if (node.type === 'UnaryExpression' && node.operator === '!') return visit(node.argument);
+      if (isMember(node)) return probe(node, false);
+      if (node.type !== 'BinaryExpression') return;
+      if (/revision|version/i.test(code.slice(node.start, node.end))) found.everything = true;
+      if (node.operator === 'in' && nameOf(node.left)) {
+        found.names.add(nameOf(node.left));
+        found.receivers.add(textOf(node.right));
+      }
+      for (const [side, other] of [[node.left, node.right], [node.right, node.left]]) {
+        if (side.type === 'UnaryExpression' && side.operator === 'typeof') probe(side.argument, true);
+        else if (isNothing(other)) probe(side, true);
+      }
+    };
+    visit(test);
+    return found;
   }
 
   function describeArgument(node, ctx) {
@@ -476,15 +506,14 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
     }
   }
 
-  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   const upperFirst = (s) => s[0].toUpperCase() + s.slice(1);
 
   function emit(node, parent, guards) {
     const ctx = contexts.get(node) ?? { scope: root, cls: null };
     let next = guards;
 
-    if (node.type === 'IfStatement' || node.type === 'ConditionalExpression') next = [...guards, code.slice(node.test.start, node.test.end)];
-    else if (node.type === 'LogicalExpression') next = [...guards, code.slice(node.left.start, node.left.end)];
+    if (node.type === 'IfStatement' || node.type === 'ConditionalExpression') next = [...guards, availability(node.test)];
+    else if (node.type === 'LogicalExpression') next = [...guards, availability(node.left)];
 
     switch (node.type) {
       case 'ImportDeclaration':
@@ -492,7 +521,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
       case 'ExportAllDeclaration': {
         const found = node.source && resolveModule(pack, node.source.value);
         if (!found) break;
-        add(node.source, { kind: 'module', path: found.path, text: node.source.value }, guards);
+        add(node.source, { kind: 'module', path: found.path, version: found.version, text: node.source.value }, guards);
         for (const s of node.specifiers ?? []) {
           const name = nameOf(s.imported ?? s.local);
           if ((s.type === 'ImportSpecifier' || s.type === 'ExportSpecifier') && name !== 'default') add(s, { kind: 'symbol', module: found.path, path: name, text: name }, guards);
@@ -505,7 +534,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         const isLoad = nameOf(node.callee) === 'require' || node.callee.type === 'Import';
         const source = isLoad && node.arguments[0]?.type === 'StringLiteral' ? node.arguments[0] : null;
         const found = source && resolveModule(pack, source.value);
-        if (found) add(source, { kind: 'module', path: found.path, text: source.value }, guards);
+        if (found) add(source, { kind: 'module', path: found.path, version: found.version, text: source.value }, guards);
         const callee = unwrap(node.callee);
         if (isMember(callee) && memberName(callee)) {
           const owner = typeOf(callee.object, ctx);
@@ -548,7 +577,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         if (own?.t === 'sym') {
           // Only the longest chain is a fact: `Object3D.DefaultUp`, not also `Object3D`.
           const longer = isMember(parent) && parent.object === node && memberName(parent);
-          if (!longer) add(node, { kind: 'symbol', module: own.module, path: own.path }, guards);
+          if (!longer && !attached.has(own.path.split('.')[0])) add(node, { kind: 'symbol', module: own.module, path: own.path }, guards);
           break;
         }
         const owner = typeOf(node.object, ctx);
@@ -576,7 +605,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         const tag = nameOf(node.name);
         if (!usesCompanion || !tag || !/^[a-z]+[A-Z]/.test(tag)) break;
         const path = upperFirst(tag);
-        add(node.name, { kind: 'symbol', module: '', path, text: tag }, guards);
+        add(node.name, { kind: 'symbol', module: '', path, jsx: true, text: tag }, guards);
         for (const a of node.attributes) if (a.type === 'JSXAttribute' && nameOf(a.name)) add(a, { kind: 'option', owner: path, sure: true, key: nameOf(a.name), text: nameOf(a.name) }, guards);
         break;
       }
@@ -606,5 +635,5 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
   }
 
   emit(program, null, []);
-  return { facts, usesLibrary: Boolean(usesLibrary), versions: [...versions] };
+  return { facts, usesLibrary: Boolean(usesLibrary), versions };
 }

@@ -22,12 +22,17 @@ export class ProjectVersions {
   }
 
   #find(start, packages) {
+    // A peer range says what a package tolerates, not what this checkout runs, so it comes last.
+    return this.#findIn(start, packages, ['dependencies', 'devDependencies', 'optionalDependencies']) ?? this.#findIn(start, packages, ['peerDependencies']);
+  }
+
+  #findIn(start, packages, fields) {
     for (const dir of this.#upwards(start)) {
       const manifest = readJson(path.join(dir, 'package.json'));
       if (!manifest) continue;
       for (const name of packages) {
         if (manifest.name === name && manifest.version) return { version: manifest.version, from: `package.json of ${name} itself` };
-        const range = manifest.dependencies?.[name] ?? manifest.devDependencies?.[name] ?? manifest.peerDependencies?.[name] ?? manifest.optionalDependencies?.[name];
+        const range = fields.map((f) => manifest[f]?.[name]).find(Boolean);
         if (!range) continue;
         const locked = this.#locked(dir, name, range);
         if (locked) return locked;

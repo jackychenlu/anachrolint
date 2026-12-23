@@ -1169,11 +1169,42 @@
     },
     {
       "id": "examples-js-folder",
-      "title": "The examples/js folder was removed",
+      "title": "The examples/js folder and global add-ons were removed",
       "removed": "0.148.0",
       "match": [
         {
           "module": "examples/js/*"
+        },
+        {
+          "symbol": [
+            "OrbitControls",
+            "TrackballControls",
+            "MapControls",
+            "FlyControls",
+            "FirstPersonControls",
+            "PointerLockControls",
+            "TransformControls",
+            "DragControls",
+            "GLTFLoader",
+            "DRACOLoader",
+            "FBXLoader",
+            "OBJLoader",
+            "MTLLoader",
+            "STLLoader",
+            "RGBELoader",
+            "EffectComposer",
+            "RenderPass",
+            "ShaderPass",
+            "UnrealBloomPass",
+            "CSS2DRenderer",
+            "CSS3DRenderer",
+            "Water",
+            "Sky",
+            "Reflector",
+            "BufferGeometryUtils",
+            "SkeletonUtils"
+          ],
+          "jsx": false
         }
       ],
       "fix": "Import the same file from three/addons/ as an ES module. Global add-ons such as THREE.OrbitControls no longer exist.",
@@ -1197,6 +1228,10 @@
           {
             "version": "0.150.0",
             "code": "import 'three/examples/js/loaders/GLTFLoader.js';"
+          },
+          {
+            "version": "0.160.0",
+            "code": "import * as THREE from 'three';\nconst controls = new THREE.OrbitControls(camera, el);"
           }
         ],
         "miss": [
@@ -1206,7 +1241,47 @@
           },
           {
             "version": "0.150.0",
-            "code": "import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';"
+            "code": "import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';\nnew OrbitControls(camera, el);"
+          },
+          {
+            "version": "0.160.0",
+            "code": "THREE.OrbitControls = OrbitControls;\nnew THREE.OrbitControls(camera, el);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "math-namespace",
+      "title": "THREE.Math was renamed to THREE.MathUtils",
+      "deprecated": "0.113.0",
+      "removed": "0.141.0",
+      "match": [
+        {
+          "symbol": "Math"
+        }
+      ],
+      "fix": "Write THREE.MathUtils, for example THREE.MathUtils.degToRad(90).",
+      "sources": [
+        {
+          "title": "Migration Guide, r112 to r113",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r112--r113"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst a = THREE.Math.degToRad(90);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.110.0",
+            "code": "import * as THREE from 'three';\nconst a = THREE.Math.degToRad(90);"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst a = Math.PI + THREE.MathUtils.degToRad(90);"
           }
         ]
       }

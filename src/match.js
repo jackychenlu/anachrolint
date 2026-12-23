@@ -42,7 +42,7 @@ export function matchFact(pack, matcher, fact) {
     return fact.kind === 'module' && list(matcher.module).some((m) => moduleMatches(fact.path, m)) ? 'sure' : null;
   }
   if (matcher.symbol !== undefined) {
-    if (fact.kind !== 'symbol') return null;
+    if (fact.kind !== 'symbol' || (fact.jsx && matcher.jsx === false)) return null;
     if (!list(matcher.module ?? '').some((m) => (m === '' ? fact.module === '' : moduleMatches(fact.module, m)))) return null;
     return list(matcher.symbol).some((s) => pathMatches(fact.path, s)) ? 'sure' : null;
   }
@@ -69,15 +69,17 @@ export function matchFact(pack, matcher, fact) {
   throw new Error(`Unknown matcher: ${JSON.stringify(matcher)}`);
 }
 
-/** Runs every rule of a pack that applies to `version` over the facts of one file. */
+/** Runs every rule of a pack over the facts of one file that is built against `version`. */
 export function checkFacts(pack, version, facts) {
   const findings = [];
+  const ownVersions = [...new Set(facts.map((f) => f.version).filter(Boolean))];
   for (const rule of pack.rules) {
-    const stage = stageAt(rule, version);
-    if (!stage) continue;
+    // A URL such as unpkg.com/three@0.138.0/... is pinned by itself, whatever the rest of the project uses.
+    if (![version, ...ownVersions].some((v) => stageAt(rule, v))) continue;
     if (rule.unless?.some((m) => facts.some((f) => matchFact(pack, m, f)))) continue;
     for (const fact of facts) {
-      if (fact.guarded) continue;
+      const stage = fact.guarded ? null : stageAt(rule, fact.version ?? version);
+      if (!stage) continue;
       let confidence = null;
       for (const m of rule.match) {
         confidence = matchFact(pack, m, fact);
@@ -93,6 +95,7 @@ export function checkFacts(pack, version, facts) {
         line: fact.line,
         column: fact.column + 1,
         code: fact.text,
+        version: fact.version ?? version,
         since: rule[stage === 'missing' ? 'added' : stage],
         fix: stage === 'missing' ? (rule.before ?? rule.fix) : rule.fix,
         source: rule.sources[0].url,

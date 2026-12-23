@@ -95,6 +95,7 @@ function printText(report, packs, write) {
   for (const v of newest) write(`Note: the ${v.library} rules were last reviewed for ${packOf(v.library).latestChecked}, newer changes are not covered.`);
   for (const u of report.unversioned) write(`Not checked: ${u.file} uses ${u.library} but no version was found. Pass --lib ${u.library}@<version>.`);
   for (const u of report.unreadable) write(`Not checked: ${u.file} could not be parsed (${u.message})`);
+  if (report.generated.length) write(`Skipped ${report.generated.length} generated bundle${report.generated.length === 1 ? '' : 's'}.`);
   const errors = report.findings.filter((f) => f.level === 'error').length;
   const warnings = report.findings.length - errors;
   if (!report.versions.length && !report.unversioned.length) write('No files that use a supported library were found.');
@@ -142,7 +143,7 @@ export function run(argv, { write = console.log, writeError = console.error, cwd
       report.unversioned = report.unversioned.filter((u) => changed.has(u.file));
       report.unreadable = report.unreadable.filter((u) => changed.has(u.file));
     }
-    for (const group of [report.findings, report.unversioned, report.unreadable]) for (const item of group) item.file = path.relative(cwd, item.file) || item.file;
+    for (const group of [report.findings, report.unversioned, report.unreadable, report.generated]) for (const item of group) item.file = path.relative(cwd, item.file) || item.file;
     report.findings.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || a.column - b.column));
 
     if (values.json) write(JSON.stringify(report, null, 2));
