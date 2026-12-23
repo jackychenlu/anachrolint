@@ -12,6 +12,7 @@
   "companions": [
     "^@react-three/"
   ],
+  "oldest": "0.90.0",
   "latestChecked": "0.188.0",
   "versionLabel": "r{minor}",
   "revisionPrefix": "0.",

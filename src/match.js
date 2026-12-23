@@ -10,8 +10,10 @@ import { compareVersions } from './version.js';
  *   removed:    first version without the API    -> "removed" from it on
  */
 export function stageAt(rule, version) {
-  const reached = (v) => v !== undefined && compareVersions(version, v) >= 0;
-  if (rule.added !== undefined && !reached(rule.added)) return 'missing';
+  // An early test build of the very release that made the change may be from before or after it.
+  const early = /-(alpha|beta|dev)/.test(version);
+  const reached = (v) => v !== undefined && compareVersions(version, v) >= (early ? 1 : 0);
+  if (rule.added !== undefined && compareVersions(version, rule.added) < 0) return 'missing';
   if (reached(rule.removed)) return 'removed';
   if (reached(rule.changed)) return 'changed';
   if (reached(rule.deprecated)) return 'deprecated';
@@ -77,6 +79,7 @@ export function checkFacts(pack, version, facts) {
     // A URL such as unpkg.com/three@0.138.0/... is pinned by itself, whatever the rest of the project uses.
     if (![version, ...ownVersions].some((v) => stageAt(rule, v))) continue;
     if (rule.unless?.some((m) => facts.some((f) => matchFact(pack, m, f)))) continue;
+    const id = `${pack.library}/${rule.id}`;
     for (const fact of facts) {
       const stage = fact.guarded ? null : stageAt(rule, fact.version ?? version);
       if (!stage) continue;
@@ -86,9 +89,11 @@ export function checkFacts(pack, version, facts) {
         if (confidence) break;
       }
       if (!confidence) continue;
+      // One line often trips the same rule twice, as in add.particles('a').createEmitter(). Once is enough.
+      if (findings.some((f) => f.rule === id && f.line === fact.line)) continue;
       const breaks = stage === 'removed' || stage === 'missing';
       findings.push({
-        rule: `${pack.library}/${rule.id}`,
+        rule: id,
         level: breaks && confidence === 'sure' ? 'error' : 'warning',
         stage,
         confidence,

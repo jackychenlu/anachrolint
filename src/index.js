@@ -5,7 +5,7 @@ import { checkFacts } from './match.js';
 import { isCore, loadPacks, resolveModule } from './packs.js';
 import { ProjectVersions } from './project.js';
 import { parseSource, scanScript } from './scan-js.js';
-import { parseVersion } from './version.js';
+import { compareVersions, parseVersion } from './version.js';
 
 export { loadPacks, preparePack } from './packs.js';
 export { checkFacts, stageAt } from './match.js';
@@ -110,7 +110,7 @@ function normalizeVersion(pack, version) {
  */
 export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), versions = {} } = {}) {
   const project = new ProjectVersions(root);
-  const report = { findings: [], versions: [], unversioned: [], unreadable: [], generated: [] };
+  const report = { findings: [], versions: [], unversioned: [], unsupported: [], unreadable: [], generated: [] };
   const seenVersions = new Map();
 
   const texts = files.filter(isSupported).map((file) => ({ file, text: fs.readFileSync(file, 'utf8'), parts: null }));
@@ -143,6 +143,10 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
 
       if (!found?.version) {
         if (scan.usesLibrary) report.unversioned.push({ file: scan.file, library: pack.library });
+        continue;
+      }
+      if (pack.oldest && compareVersions(found.version, pack.oldest) < 0) {
+        if (scan.usesLibrary) report.unsupported.push({ file: scan.file, library: pack.library, version: found.version });
         continue;
       }
       if (scan.usesLibrary) {

@@ -9,7 +9,7 @@ const MAX_BYTES = 1_000_000;
 const LIBRARY_COPY = /^(three|phaser)([.-](module|core|webgpu|tsl|min|esm|cjs|arcade-physics|custom|\d[\w.]*))*\.(js|mjs|cjs)$/i;
 
 const wanted = (rel) => {
-  const parts = rel.split(path.sep);
+  const parts = rel.split(/[\\/]/);
   const base = parts.at(-1);
   return isSupported(base) && !/\.min\.[mc]?js$/.test(base) && !/\.d\.[mc]?ts$/.test(base) && !LIBRARY_COPY.test(base) && !parts.slice(0, -1).some((p) => SKIP_DIRS.has(p));
 };

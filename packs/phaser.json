@@ -10,6 +10,7 @@
   ],
   "mentions": "phaser",
   "companions": [],
+  "oldest": "3.0.0",
   "latestChecked": "4.3.0",
   "versionLabel": "{major}.{minor}.{patch}",
   "versionInBuild": "VERSION:\\s*([\"']\\d+\\.\\d+\\.\\d+[^\"']*[\"']|[\\w$]+)",

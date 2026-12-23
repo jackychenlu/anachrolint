@@ -94,11 +94,12 @@ function printText(report, packs, write) {
   const newest = report.versions.filter((v) => isNewer(v.version, packOf(v.library).latestChecked));
   for (const v of newest) write(`Note: the ${v.library} rules were last reviewed for ${packOf(v.library).latestChecked}, newer changes are not covered.`);
   for (const u of report.unversioned) write(`Not checked: ${u.file} uses ${u.library} but no version was found. Pass --lib ${u.library}@<version>.`);
+  for (const u of report.unsupported) write(`Not checked: ${u.file} uses ${u.library} ${u.version}, the rules start at ${packOf(u.library).oldest}.`);
   for (const u of report.unreadable) write(`Not checked: ${u.file} could not be parsed (${u.message})`);
   if (report.generated.length) write(`Skipped ${report.generated.length} generated bundle${report.generated.length === 1 ? '' : 's'}.`);
   const errors = report.findings.filter((f) => f.level === 'error').length;
   const warnings = report.findings.length - errors;
-  if (!report.versions.length && !report.unversioned.length) write('No files that use a supported library were found.');
+  if (!report.versions.length && !report.unversioned.length && !report.unsupported.length) write('No files that use a supported library were found.');
   else write(`${errors} error${errors === 1 ? '' : 's'}, ${warnings} warning${warnings === 1 ? '' : 's'}`);
 }
 
@@ -141,16 +142,17 @@ export function run(argv, { write = console.log, writeError = console.error, cwd
       const touched = (file, line) => changed.has(file) && (changed.get(file) === null || changed.get(file).has(line));
       report.findings = report.findings.filter((f) => touched(f.file, f.line));
       report.unversioned = report.unversioned.filter((u) => changed.has(u.file));
+      report.unsupported = report.unsupported.filter((u) => changed.has(u.file));
       report.unreadable = report.unreadable.filter((u) => changed.has(u.file));
     }
-    for (const group of [report.findings, report.unversioned, report.unreadable, report.generated]) for (const item of group) item.file = path.relative(cwd, item.file) || item.file;
+    for (const group of [report.findings, report.unversioned, report.unsupported, report.unreadable, report.generated]) for (const item of group) item.file = path.relative(cwd, item.file) || item.file;
     report.findings.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || a.column - b.column));
 
     if (values.json) write(JSON.stringify(report, null, 2));
     else printText(report, packs, write);
 
     if (report.findings.some((f) => f.level === 'error' || values.strict)) return 1;
-    return report.unversioned.length || report.unreadable.length ? 2 : 0;
+    return report.unversioned.length || report.unsupported.length || report.unreadable.length ? 2 : 0;
   } catch (error) {
     if (!(error instanceof UsageError)) throw error;
     writeError(`anachrolint: ${error.message}`);
