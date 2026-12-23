@@ -1,0 +1,1752 @@
+{
+  "$schema": "../schema/pack.schema.json",
+  "library": "phaser",
+  "language": "javascript",
+  "packages": [
+    "phaser"
+  ],
+  "globals": [
+    "Phaser"
+  ],
+  "mentions": "phaser",
+  "companions": [],
+  "latestChecked": "4.3.0",
+  "versionLabel": "{major}.{minor}.{patch}",
+  "modules": [
+    {
+      "pattern": "^phaser$",
+      "path": ""
+    },
+    {
+      "pattern": "^phaser/(?:dist|src)/phaser[\\w.-]*$",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:https?:)?//.*?/(?:npm/)?phaser@(?<version>\\d+\\.\\d+\\.\\d+)(?:/dist/phaser[\\w.-]*)?(?:[?#].*)?$",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:https?:)?//cdnjs\\.cloudflare\\.com/ajax/libs/phaser/(?<version>\\d+\\.\\d+\\.\\d+)/phaser[\\w.-]*",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:https?:)?//.*/phaser(?:-arcade-physics)?(?:\\.min)?\\.js$",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:\\.{0,2}/)?(?:.*/)?phaser(?:-arcade-physics)?(?:\\.esm)?(?:\\.min)?\\.js$",
+      "path": ""
+    }
+  ],
+  "fluent": "^(set[A-Z]|clear[A-Z]|play|stop|draw|fill|erase|stamp|enableFilters|toggle)",
+  "names": {
+    "this": "Scene",
+    "scene": "Scene",
+    "tweens": "Tweens.TweenManager"
+  },
+  "types": {
+    "Scene": {
+      "props": {
+        "add": "GameObjects.GameObjectFactory",
+        "make": "GameObjects.GameObjectCreator",
+        "tweens": "Tweens.TweenManager",
+        "anims": "Animations.AnimationManager",
+        "input": "Input.InputPlugin",
+        "cameras": "Cameras.Scene2D.CameraManager",
+        "load": "Loader.LoaderPlugin",
+        "textures": "Textures.TextureManager",
+        "physics": "Physics.Arcade.ArcadePhysics",
+        "matter": "Physics.Matter.MatterPhysics",
+        "scene": "Scene",
+        "game": "Game",
+        "sys": "Scenes.Systems"
+      }
+    },
+    "Scenes.Systems": {
+      "props": {
+        "tweens": "Tweens.TweenManager",
+        "textures": "Textures.TextureManager",
+        "cameras": "Cameras.Scene2D.CameraManager"
+      }
+    },
+    "Game": {
+      "props": {
+        "textures": "Textures.TextureManager"
+      }
+    },
+    "Input.InputPlugin": {
+      "props": {
+        "keyboard": "Input.Keyboard.KeyboardPlugin"
+      }
+    },
+    "Cameras.Scene2D.CameraManager": {
+      "props": {
+        "main": "Cameras.Scene2D.Camera"
+      },
+      "returns": {
+        "add": "Cameras.Scene2D.Camera"
+      }
+    },
+    "Tweens.TweenManager": {
+      "returns": {
+        "add": "Tweens.Tween",
+        "chain": "Tweens.TweenChain"
+      }
+    },
+    "Textures.TextureManager": {
+      "returns": {
+        "addDynamicTexture": "Textures.DynamicTexture"
+      }
+    },
+    "GameObjects.GameObjectFactory": {
+      "returns": {
+        "sprite": "GameObjects.Sprite",
+        "image": "GameObjects.Image",
+        "text": "GameObjects.Text",
+        "bitmapText": "GameObjects.BitmapText",
+        "dynamicBitmapText": "GameObjects.DynamicBitmapText",
+        "graphics": "GameObjects.Graphics",
+        "container": "GameObjects.Container",
+        "layer": "GameObjects.Layer",
+        "tileSprite": "GameObjects.TileSprite",
+        "renderTexture": "GameObjects.RenderTexture",
+        "video": "GameObjects.Video",
+        "zone": "GameObjects.Zone",
+        "group": "GameObjects.Group",
+        "grid": "GameObjects.Grid",
+        "rectangle": "GameObjects.Rectangle",
+        "circle": "GameObjects.Arc",
+        "arc": "GameObjects.Arc",
+        "ellipse": "GameObjects.Ellipse",
+        "triangle": "GameObjects.Triangle",
+        "polygon": "GameObjects.Polygon",
+        "star": "GameObjects.Star",
+        "line": "GameObjects.Line",
+        "nineslice": "GameObjects.NineSlice",
+        "mesh": "GameObjects.Mesh",
+        "plane": "GameObjects.Plane",
+        "shader": "GameObjects.Shader",
+        "dom": "GameObjects.DOMElement",
+        "blitter": "GameObjects.Blitter",
+        "rope": "GameObjects.Rope",
+        "particles": "GameObjects.Particles.ParticleEmitter",
+        "tilemap": "Tilemaps.Tilemap",
+        "timeline": "Time.Timeline"
+      }
+    },
+    "GameObjects.GameObjectCreator": {
+      "returns": {
+        "sprite": "GameObjects.Sprite",
+        "image": "GameObjects.Image",
+        "text": "GameObjects.Text",
+        "bitmapText": "GameObjects.BitmapText",
+        "dynamicBitmapText": "GameObjects.DynamicBitmapText",
+        "graphics": "GameObjects.Graphics",
+        "container": "GameObjects.Container",
+        "layer": "GameObjects.Layer",
+        "tileSprite": "GameObjects.TileSprite",
+        "renderTexture": "GameObjects.RenderTexture",
+        "video": "GameObjects.Video",
+        "zone": "GameObjects.Zone",
+        "group": "GameObjects.Group",
+        "grid": "GameObjects.Grid",
+        "rectangle": "GameObjects.Rectangle",
+        "circle": "GameObjects.Arc",
+        "arc": "GameObjects.Arc",
+        "ellipse": "GameObjects.Ellipse",
+        "triangle": "GameObjects.Triangle",
+        "polygon": "GameObjects.Polygon",
+        "star": "GameObjects.Star",
+        "line": "GameObjects.Line",
+        "nineslice": "GameObjects.NineSlice",
+        "mesh": "GameObjects.Mesh",
+        "plane": "GameObjects.Plane",
+        "shader": "GameObjects.Shader",
+        "dom": "GameObjects.DOMElement",
+        "blitter": "GameObjects.Blitter",
+        "rope": "GameObjects.Rope",
+        "particles": "GameObjects.Particles.ParticleEmitter",
+        "tilemap": "Tilemaps.Tilemap"
+      }
+    },
+    "Physics.Arcade.ArcadePhysics": {
+      "props": {
+        "add": "Physics.Arcade.Factory"
+      }
+    },
+    "Physics.Arcade.Factory": {
+      "returns": {
+        "sprite": "Physics.Arcade.Sprite",
+        "image": "Physics.Arcade.Image",
+        "staticSprite": "Physics.Arcade.Sprite",
+        "staticImage": "Physics.Arcade.Image"
+      }
+    },
+    "Physics.Matter.MatterPhysics": {
+      "props": {
+        "add": "Physics.Matter.Factory"
+      }
+    },
+    "Physics.Matter.Factory": {
+      "returns": {
+        "sprite": "Physics.Matter.Sprite",
+        "image": "Physics.Matter.Image"
+      }
+    },
+    "Tilemaps.TilemapLayer": {
+      "extends": "GameObjects.GameObject"
+    },
+    "Tilemaps.Tilemap": {
+      "returns": {
+        "createLayer": "Tilemaps.TilemapLayer",
+        "createBlankLayer": "Tilemaps.TilemapLayer",
+        "createStaticLayer": "Tilemaps.TilemapLayer",
+        "createDynamicLayer": "Tilemaps.TilemapLayer"
+      }
+    },
+    "GameObjects.GameObject": {
+      "props": {
+        "scene": "Scene"
+      }
+    },
+    "GameObjects.Sprite": {
+      "extends": "GameObjects.GameObject",
+      "props": {
+        "anims": "Animations.AnimationState"
+      }
+    },
+    "GameObjects.Image": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Text": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.BitmapText": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.DynamicBitmapText": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Graphics": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Container": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Layer": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.TileSprite": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.RenderTexture": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Video": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Zone": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Grid": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Rectangle": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Arc": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Ellipse": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Triangle": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Polygon": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Star": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Line": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.NineSlice": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Mesh": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Plane": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Shader": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.DOMElement": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Blitter": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Rope": {
+      "extends": "GameObjects.GameObject"
+    },
+    "GameObjects.Particles.ParticleEmitter": {
+      "extends": "GameObjects.GameObject"
+    },
+    "Physics.Arcade.Sprite": {
+      "extends": "GameObjects.Sprite"
+    },
+    "Physics.Arcade.Image": {
+      "extends": "GameObjects.Image"
+    },
+    "Physics.Matter.Sprite": {
+      "extends": "GameObjects.Sprite"
+    },
+    "Physics.Matter.Image": {
+      "extends": "GameObjects.Image"
+    }
+  },
+  "rules": [
+    {
+      "id": "tilemap-static-dynamic-layer",
+      "title": "Static and dynamic tilemap layers became one kind of layer",
+      "deprecated": "3.50.0",
+      "removed": "3.60.0",
+      "match": [
+        {
+          "member": [
+            "createStaticLayer",
+            "createDynamicLayer",
+            "createBlankDynamicLayer"
+          ],
+          "on": "Tilemaps.Tilemap",
+          "loose": true
+        },
+        {
+          "symbol": [
+            "Tilemaps.StaticTilemapLayer",
+            "Tilemaps.DynamicTilemapLayer"
+          ]
+        }
+      ],
+      "fix": "Call map.createLayer() or map.createBlankLayer().",
+      "sources": [
+        {
+          "title": "Phaser 3.50 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.50/CHANGELOG-v3.50.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/tilemaps/Tilemap.js",
+          "text": "createStaticLayer: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const map = this.make.tilemap({ key: 'm' });\nmap.createStaticLayer('Ground', tiles);\n  }\n}"
+          },
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.map.createDynamicLayer(0, tiles);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.24.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.map.createStaticLayer(0, tiles);\n  }\n}"
+          },
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.map.createLayer(0, tiles);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "create-layer-too-early",
+      "title": "Tilemap.createLayer arrived in 3.50",
+      "added": "3.50.0",
+      "match": [
+        {
+          "member": [
+            "createLayer",
+            "createBlankLayer"
+          ],
+          "on": "Tilemaps.Tilemap"
+        }
+      ],
+      "fix": "Call map.createLayer().",
+      "before": "On this version call createStaticLayer() or createDynamicLayer().",
+      "sources": [
+        {
+          "title": "Phaser 3.50 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.50/CHANGELOG-v3.50.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/tilemaps/Tilemap.js",
+          "text": "createLayer: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.24.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const map = this.make.tilemap({ key: 'm' });\nmap.createLayer('Ground', tiles);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.50.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const map = this.make.tilemap({ key: 'm' });\nmap.createLayer('Ground', tiles);\n  }\n}"
+          },
+          {
+            "version": "3.24.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    editor.createLayer('x');\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "animation-state-renames",
+      "title": "Animation methods on sprites were renamed",
+      "removed": "3.50.0",
+      "match": [
+        {
+          "member": [
+            "delayedPlay",
+            "stopOnRepeat",
+            "getCurrentKey"
+          ],
+          "on": "Animations.AnimationState",
+          "loose": true
+        }
+      ],
+      "fix": "Use playAfterDelay(key, delay) with the arguments swapped, stopAfterRepeat() or getName().",
+      "sources": [
+        {
+          "title": "Phaser 3.50 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.50/CHANGELOG-v3.50.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/components/Animation.js",
+          "text": "delayedPlay: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.add.sprite(0, 0, 'a');\ns.anims.delayedPlay(500, 'walk');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.24.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.hero.anims.delayedPlay(500, 'walk');\n  }\n}"
+          },
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.hero.anims.playAfterDelay('walk', 500);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "keydown-underscore-events",
+      "title": "Keyboard events use a dash, not an underscore",
+      "removed": "3.50.0",
+      "match": [
+        {
+          "member": [
+            "on",
+            "once",
+            "off"
+          ],
+          "on": "Input.Keyboard.KeyboardPlugin",
+          "args": [
+            {
+              "index": 0,
+              "matches": "^key(down|up)_"
+            }
+          ]
+        },
+        {
+          "member": [
+            "on",
+            "once",
+            "off"
+          ],
+          "loose": true,
+          "args": [
+            {
+              "index": 0,
+              "matches": "^key(down|up)_[A-Z]"
+            }
+          ]
+        }
+      ],
+      "fix": "Listen for 'keydown-SPACE' or 'keyup-SPACE'. The old names never fire and give no error.",
+      "sources": [
+        {
+          "title": "Phaser 3.50 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.50/CHANGELOG-v3.50.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/input/keyboard/KeyboardPlugin.js",
+          "text": "'keydown_' \\+"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.input.keyboard.on('keydown_SPACE', this.jump, this);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.24.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.input.keyboard.on('keydown_SPACE', this.jump, this);\n  }\n}"
+          },
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.input.keyboard.on('keydown-SPACE', this.jump, this);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tween-timeline",
+      "title": "Tween timelines were removed",
+      "removed": "3.60.0",
+      "match": [
+        {
+          "member": [
+            "timeline",
+            "createTimeline"
+          ],
+          "on": "Tweens.TweenManager"
+        },
+        {
+          "symbol": "Tweens.Timeline"
+        }
+      ],
+      "fix": "Use this.tweens.chain({ targets, tweens: [...] }), or this.add.timeline([...]) to schedule events. Timelines made with add.timeline wait for play().",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Tween Manager",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/TweenManager.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/tweens/TweenManager.js",
+          "text": "timeline: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.70.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.timeline({ targets: s, tweens: [] });\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const t = this.tweens.createTimeline();\n  }\n}"
+          },
+          {
+            "version": "3.60.0",
+            "code": "function create() { this.tweens.timeline({}); }\nnew Phaser.Game({ scene: { create } });"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.timeline({});\n  }\n}"
+          },
+          {
+            "version": "3.70.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.timeline([]);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v360-objects-too-early",
+      "title": "Tween chains, the Timeline object and nine-slice arrived in 3.60",
+      "added": "3.60.0",
+      "match": [
+        {
+          "member": "chain",
+          "on": "Tweens.TweenManager"
+        },
+        {
+          "member": [
+            "timeline",
+            "nineslice"
+          ],
+          "on": "GameObjects.GameObjectFactory"
+        }
+      ],
+      "fix": "Use the 3.60 objects.",
+      "before": "On this version use this.tweens.timeline() for sequences. Nine-slice needs a plugin such as rexUI.",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Tween Manager",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/TweenManager.md"
+        },
+        {
+          "title": "Phaser 3.60 change log, Timeline",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/Timeline.md"
+        },
+        {
+          "title": "Phaser 3.60 change log, Nine Slice",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/NineSliceGameObject.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/time/Timeline.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.chain({ tweens: [] });\n  }\n}"
+          },
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.nineslice(0, 0, 'panel');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.chain({ tweens: [] });\n  }\n}"
+          },
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    _.chain(list);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "get-all-tweens",
+      "title": "TweenManager.getAllTweens was renamed",
+      "removed": "3.60.0",
+      "match": [
+        {
+          "member": "getAllTweens",
+          "on": "Tweens.TweenManager",
+          "loose": true
+        }
+      ],
+      "fix": "Call getTweens().",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Tween Manager",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/TweenManager.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/tweens/TweenManager.js",
+          "text": "getAllTweens: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.80.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.getAllTweens();\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.getAllTweens();\n  }\n}"
+          },
+          {
+            "version": "3.80.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.getTweens();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tween-config-options",
+      "title": "Tween options useFrames and on...Scope are ignored",
+      "removed": "3.60.0",
+      "match": [
+        {
+          "option": [
+            "useFrames",
+            "onActiveScope",
+            "onCompleteScope",
+            "onLoopScope",
+            "onPauseScope",
+            "onRepeatScope",
+            "onResumeScope",
+            "onStartScope",
+            "onStopScope",
+            "onUpdateScope",
+            "onYoyoScope"
+          ],
+          "of": [
+            "Tweens.TweenManager#add",
+            "Tweens.TweenManager#create",
+            "Tweens.TweenManager#addCounter"
+          ]
+        }
+      ],
+      "fix": "Set callbackScope once for all callbacks. Durations are always milliseconds, so convert frame counts.",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Tween Manager",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/TweenManager.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/tweens/typedefs/TweenBuilderConfig.js",
+          "text": "useFrames"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.add({ targets: s, x: 1, onCompleteScope: this });\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.add({ targets: s, x: 1, onCompleteScope: this });\n  }\n}"
+          },
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.tweens.add({ targets: s, x: 1, callbackScope: this });\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "particle-emitter-manager",
+      "title": "Particle managers and createEmitter were removed",
+      "removed": "3.60.0",
+      "match": [
+        {
+          "member": "createEmitter",
+          "on": "GameObjects.Particles.ParticleEmitter",
+          "loose": true
+        },
+        {
+          "member": "particles",
+          "on": [
+            "GameObjects.GameObjectFactory"
+          ],
+          "args": [
+            {
+              "index": 0,
+              "kind": "string"
+            }
+          ]
+        },
+        {
+          "symbol": "GameObjects.Particles.ParticleEmitterManager"
+        }
+      ],
+      "fix": "Create the emitter directly: this.add.particles(x, y, 'texture', { ...config }).",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Particle Emitter",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/ParticleEmitter.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/particles/ParticleEmitterManager.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.70.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const p = this.add.particles('spark');\nconst e = p.createEmitter({ speed: 10 });\n  }\n}"
+          },
+          {
+            "version": "4.2.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.particles('spark');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const p = this.add.particles('spark');\np.createEmitter({});\n  }\n}"
+          },
+          {
+            "version": "3.70.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.particles(0, 0, 'spark', { speed: 10 });\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "particles-position-too-early",
+      "title": "add.particles(x, y, texture, config) is the 3.60 form",
+      "added": "3.60.0",
+      "match": [
+        {
+          "member": "particles",
+          "on": "GameObjects.GameObjectFactory",
+          "args": [
+            {
+              "index": 0,
+              "kind": [
+                "number",
+                "other"
+              ]
+            },
+            {
+              "index": 1,
+              "kind": [
+                "number",
+                "other"
+              ]
+            },
+            {
+              "index": 2,
+              "kind": "string"
+            }
+          ]
+        }
+      ],
+      "fix": "Pass position, texture and config.",
+      "before": "On this version write this.add.particles('texture').createEmitter({ x, y, ...config }).",
+      "sources": [
+        {
+          "title": "Phaser 3.60 change log, Particle Emitter",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/ParticleEmitter.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/particles/ParticleEmitterFactory.js",
+          "text": "function \\(x, y, texture, config\\)"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.particles(100, 200, 'spark', { speed: 10 });\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.60.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.particles(100, 200, 'spark', { speed: 10 });\n  }\n}"
+          },
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.particles('spark');\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fx-controllers",
+      "title": "preFX and postFX only exist in 3.60 to 3.90",
+      "added": "3.60.0",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "preFX",
+            "postFX"
+          ],
+          "on": [
+            "GameObjects.GameObject",
+            "Cameras.Scene2D.Camera"
+          ],
+          "loose": true
+        }
+      ],
+      "fix": "Call enableFilters() on game objects and use filters.internal (was preFX) or filters.external (was postFX), for example sprite.enableFilters().filters.external.addGlow(). Bloom, shine and circle moved to Phaser.Actions.",
+      "before": "On this version write a custom post pipeline (Phaser.Renderer.WebGL.Pipelines.PostFXPipeline) or upgrade to 3.60.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, FX and Masks are now Filters",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#3-fx-and-masks-are-now-filters"
+        },
+        {
+          "title": "Phaser 3.60 change log, FX",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v3/3.60/FX.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/components/FX.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.add.sprite(0, 0, 'a');\ns.postFX.addGlow();\n  }\n}"
+          },
+          {
+            "version": "3.55.2",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.cameras.main.postFX.addVignette();\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.add.sprite(0, 0, 'a');\ns.preFX.addGlow();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webgl-pipelines",
+      "title": "WebGL pipelines were replaced by render nodes and filters",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "setPostPipeline",
+            "removePostPipeline",
+            "resetPostPipeline",
+            "initPipeline",
+            "resetPipeline"
+          ],
+          "on": [
+            "GameObjects.GameObject",
+            "Cameras.Scene2D.Camera"
+          ],
+          "loose": true
+        },
+        {
+          "member": "setPipeline",
+          "on": "GameObjects.GameObject",
+          "args": [
+            {
+              "index": 0,
+              "matches": "^(?!Light2D$)"
+            }
+          ]
+        },
+        {
+          "member": "setPipeline",
+          "on": "GameObjects.GameObject",
+          "args": [
+            {
+              "index": 0,
+              "kind": "other"
+            }
+          ]
+        },
+        {
+          "symbol": [
+            "Renderer.WebGL.Pipelines",
+            "Renderer.WebGL.WebGLPipeline",
+            "Renderer.WebGL.PipelineManager"
+          ]
+        }
+      ],
+      "fix": "Rewrite the effect as a filter or a render node (RenderConfig.renderNodes). There is no compatible replacement for the class.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Renderer",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#1-renderer-pipelines-to-render-nodes"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderer/webgl/pipelines/index.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nclass Gray extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {}"
+          },
+          {
+            "version": "4.1.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.cameras.main.setPostPipeline('Gray');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nclass Gray extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline {}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\ncompute.setPipeline(gpuPipeline);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "light2d-pipeline",
+      "title": "setPipeline('Light2D') became setLighting(true)",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": "setPipeline",
+          "on": "GameObjects.GameObject",
+          "loose": true,
+          "args": [
+            {
+              "index": 0,
+              "matches": "^Light2D$"
+            }
+          ]
+        }
+      ],
+      "fix": "Call sprite.setLighting(true).",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Lighting",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#10-lighting"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/components/Pipeline.js",
+          "text": "setPipeline: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.image(0, 0, 'wall').setPipeline('Light2D');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.image(0, 0, 'wall').setPipeline('Light2D');\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.image(0, 0, 'wall').setLighting(true);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tint-fill",
+      "title": "setTintFill and tintFill were removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "setTintFill",
+            "tintFill"
+          ],
+          "on": "GameObjects.GameObject",
+          "loose": true
+        }
+      ],
+      "fix": "Call setTint(color).setTintMode(Phaser.TintModes.FILL).",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Tint System",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#4-tint-system"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/components/Tint.js",
+          "text": "setTintFill: function \\(topLeft"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.physics.add.sprite(0, 0, 'a');\ns.setTintFill(0xffffff);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.boss.setTintFill(0xffffff);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.boss.setTintFill(0xffffff);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.add.sprite(0, 0, 'a');\ns.setTint(1).setTintMode(Phaser.TintModes.FILL);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v4-api-too-early",
+      "title": "Phaser 4 methods used in a Phaser 3 project",
+      "added": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "setTintMode",
+            "setLighting",
+            "enableFilters"
+          ],
+          "on": "GameObjects.GameObject"
+        },
+        {
+          "symbol": [
+            "TintModes",
+            "Math.PI_OVER_2",
+            "Actions.AddEffectBloom",
+            "Actions.AddEffectShine",
+            "Actions.AddMaskShape"
+          ]
+        },
+        {
+          "member": [
+            "spriteGPULayer",
+            "gradient",
+            "captureFrame"
+          ],
+          "on": "GameObjects.GameObjectFactory"
+        }
+      ],
+      "fix": "Use the Phaser 4 API.",
+      "before": "In Phaser 3 use setTintFill(color), setPipeline('Light2D'), preFX / postFX (3.60+) and Phaser.Math.TAU for a quarter turn.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, overview",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#phaser-v3-to-v4-migration-guide"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/components/Tint.js",
+          "text": "setTintMode: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = this.add.sprite(0, 0, 'a');\ns.setTint(1).setTintMode(Phaser.TintModes.FILL);\n  }\n}"
+          },
+          {
+            "version": "3.80.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.image(0, 0, 'a').setLighting(true);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.image(0, 0, 'a').setLighting(true);\n  }\n}"
+          },
+          {
+            "version": "3.80.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    lamp.setLighting(true);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geom-point",
+      "title": "Phaser.Geom.Point was removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Geom.Point"
+        }
+      ],
+      "fix": "Use Phaser.Math.Vector2. Its methods are on the instance, for example a.equals(b) instead of Point.Equals(a, b).",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Geometry",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#13-geometry-point-replaced-by-vector2"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/geom/point/Point.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const p = new Phaser.Geom.Point(1, 2);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import { Geom } from 'phaser';\nGeom.Point.Clone(p);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const p = new Phaser.Geom.Point(1, 2);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const p = new Phaser.Math.Vector2(1, 2);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "math-pi2",
+      "title": "Phaser.Math.PI2 was removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Math.PI2"
+        }
+      ],
+      "fix": "Use Phaser.Math.TAU, which is a full turn from Phaser 4 on.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Math Constants",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#14-math-constants"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/math/const.js",
+          "text": "PI2:"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const a = Phaser.Math.PI2;\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const a = Phaser.Math.PI2;\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "math-tau",
+      "title": "Phaser.Math.TAU changed from a quarter turn to a full turn",
+      "changed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Math.TAU"
+        }
+      ],
+      "fix": "If the code means 90 degrees, use Phaser.Math.PI_OVER_2. If it means a full turn it is already right: silence this line with anachrolint-ignore.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Math Constants",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#14-math-constants"
+        }
+      ],
+      "evidence": {
+        "changed": {
+          "file": "src/math/const.js",
+          "text": "TAU: (Math\\.PI \\* 2|6\\.28)"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    s.rotation += Phaser.Math.TAU;\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    s.rotation += Phaser.Math.TAU;\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    s.rotation += Phaser.Math.PI_OVER_2;\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bitmap-mask",
+      "title": "BitmapMask was removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Display.Masks.BitmapMask"
+        },
+        {
+          "member": "createBitmapMask",
+          "on": "GameObjects.GameObject",
+          "loose": true
+        },
+        {
+          "member": "bitmapMask",
+          "on": "GameObjects.GameObjectFactory"
+        }
+      ],
+      "fix": "Use the mask filter: target.enableFilters().filters.internal.addMask(maskObject).",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, FX and Masks are now Filters",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#3-fx-and-masks-are-now-filters"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/display/mask/BitmapMask.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const m = new Phaser.Display.Masks.BitmapMask(this, s);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const m = this.shape.createBitmapMask();\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const m = this.shape.createBitmapMask();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geometry-mask-webgl",
+      "title": "Geometry masks only work with the Canvas renderer",
+      "changed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Display.Masks.GeometryMask"
+        },
+        {
+          "member": "createGeometryMask",
+          "on": "GameObjects.GameObject",
+          "loose": true
+        }
+      ],
+      "fix": "With WebGL, use the mask filter: target.enableFilters().filters.internal.addMask(shape). setMask() only logs a warning there.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, FX and Masks are now Filters",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#3-fx-and-masks-are-now-filters"
+        }
+      ],
+      "evidence": {
+        "changed": {
+          "file": "src/gameobjects/components/Mask.js",
+          "text": "not supported in WebGL"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const m = this.add.graphics().createGeometryMask();\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const m = this.add.graphics().createGeometryMask();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mesh-and-plane",
+      "title": "Mesh, Plane and OBJ loading were removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "mesh",
+            "plane"
+          ],
+          "on": [
+            "GameObjects.GameObjectFactory",
+            "GameObjects.GameObjectCreator"
+          ]
+        },
+        {
+          "member": "obj",
+          "on": "Loader.LoaderPlugin"
+        },
+        {
+          "symbol": [
+            "GameObjects.Mesh",
+            "GameObjects.Plane",
+            "Geom.Mesh"
+          ]
+        }
+      ],
+      "fix": "There is no built-in replacement. Use a 3D library beside Phaser, or an Extern object.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Removed Game Objects",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#17-removed-game-objects"
+        },
+        {
+          "title": "Phaser 4.0 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/CHANGELOG-v4.0.0.md"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/mesh/Mesh.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.mesh(0, 0, 'a');\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.load.obj('ship', 'ship.obj');\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.mesh(0, 0, 'a');\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const mesh = world.mesh();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "structs-set",
+      "title": "Phaser.Structs.Set was removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "symbol": "Structs.Set"
+        }
+      ],
+      "fix": "Use the JavaScript Set. iterate() and iterateLocal() become forEach().",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Data Structures",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#15-data-structures"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/structs/Set.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = new Phaser.Structs.Set([1]);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = new Phaser.Structs.Set([1]);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const s = new Set([1]);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "generate-texture-from-data",
+      "title": "Textures from character art were removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": "generate",
+          "on": "Textures.TextureManager"
+        },
+        {
+          "symbol": [
+            "Create.GenerateTexture",
+            "Create.Palettes"
+          ]
+        }
+      ],
+      "fix": "Draw with Graphics and call generateTexture(key, width, height), or paint on a canvas from textures.createCanvas().",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Removed Utilities and Polyfills",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#19-removed-utilities-and-polyfills"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/create/GenerateTexture.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.textures.generate('ship', { data: ['.1.'] });\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.textures.generate('ship', { data: ['.1.'] });\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.graphics().generateTexture('ship', 8, 8);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dynamic-texture-needs-render",
+      "title": "Drawing to a DynamicTexture or RenderTexture now waits for render()",
+      "changed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "draw",
+            "drawFrame",
+            "stamp",
+            "fill",
+            "erase",
+            "repeat"
+          ],
+          "on": [
+            "GameObjects.RenderTexture",
+            "Textures.DynamicTexture"
+          ],
+          "called": true
+        }
+      ],
+      "fix": "Call render() on the texture after the draw calls, otherwise nothing shows up.",
+      "unless": [
+        {
+          "member": "render",
+          "on": [
+            "GameObjects.RenderTexture",
+            "Textures.DynamicTexture"
+          ],
+          "loose": true,
+          "called": true
+        },
+        {
+          "member": "setRenderMode",
+          "on": [
+            "GameObjects.RenderTexture",
+            "Textures.DynamicTexture"
+          ],
+          "loose": true
+        }
+      ],
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, DynamicTexture and RenderTexture",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#7-dynamictexture-and-rendertexture"
+        }
+      ],
+      "evidence": {
+        "changed": {
+          "file": "src/textures/DynamicTexture.js",
+          "text": "render: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const rt = this.add.renderTexture(0, 0, 64, 64);\nrt.draw('ship', 0, 0);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const rt = this.add.renderTexture(0, 0, 64, 64);\nrt.draw('ship', 0, 0);\n  }\n}"
+          },
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const rt = this.add.renderTexture(0, 0, 64, 64);\nrt.draw('ship', 0, 0);\nrt.render();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dynamic-texture-batches",
+      "title": "Manual batching on dynamic textures was removed",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "beginDraw",
+            "batchDraw",
+            "batchDrawFrame",
+            "endDraw"
+          ],
+          "on": [
+            "GameObjects.RenderTexture",
+            "Textures.DynamicTexture"
+          ],
+          "loose": true
+        }
+      ],
+      "fix": "Use draw() for each object and one render() at the end. Batching is automatic.",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, DynamicTexture and RenderTexture",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#7-dynamictexture-and-rendertexture"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/textures/DynamicTexture.js",
+          "text": "beginDraw: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.rt.beginDraw();\nthis.rt.batchDraw('ship', 0, 0);\nthis.rt.endDraw();\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.rt.beginDraw();\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grid-outline",
+      "title": "Grid outlines are strokes now",
+      "removed": "4.0.0",
+      "match": [
+        {
+          "member": [
+            "setOutlineStyle",
+            "outlineFillColor",
+            "outlineFillAlpha"
+          ],
+          "on": "GameObjects.Grid",
+          "loose": true
+        }
+      ],
+      "fix": "Call setStrokeStyle(width, color, alpha).",
+      "sources": [
+        {
+          "title": "Phaser v3 to v4 Migration Guide, Graphics and Shape",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.0/MIGRATION-GUIDE.md#12-graphics-and-shape"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/gameobjects/shape/grid/Grid.js",
+          "text": "setOutlineStyle: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.0.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.grid(0, 0, 64, 64).setOutlineStyle(0xff0000);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "3.90.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    this.add.grid(0, 0, 64, 64).setOutlineStyle(0xff0000);\n  }\n}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tween-chain-remove",
+      "title": "TweenChain.remove(tween) no longer removes one tween",
+      "changed": "4.3.0",
+      "match": [
+        {
+          "member": "remove",
+          "on": "Tweens.TweenChain",
+          "args": [
+            {
+              "index": 0,
+              "kind": "other"
+            }
+          ]
+        }
+      ],
+      "fix": "Call removeTween(tween). remove() now takes the whole chain out of the Tween Manager.",
+      "sources": [
+        {
+          "title": "Phaser 4.3 change log",
+          "url": "https://github.com/phaserjs/phaser/blob/master/changelog/v4/4.3/CHANGELOG-v4.3.0.md"
+        }
+      ],
+      "evidence": {
+        "changed": {
+          "file": "src/tweens/tween/TweenChain.js",
+          "text": "removeTween: function"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "4.3.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const c = this.tweens.chain({ tweens: [] });\nc.remove(first);\n  }\n}"
+          }
+        ],
+        "miss": [
+          {
+            "version": "4.2.1",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const c = this.tweens.chain({ tweens: [] });\nc.remove(first);\n  }\n}"
+          },
+          {
+            "version": "4.3.0",
+            "code": "import Phaser from 'phaser';\nexport class Level extends Phaser.Scene {\n  create() {\n    const c = this.tweens.chain({ tweens: [] });\nc.remove();\n  }\n}"
+          }
+        ]
+      }
+    }
+  ]
+}

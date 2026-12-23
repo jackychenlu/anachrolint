@@ -1,0 +1,1850 @@
+{
+  "$schema": "../schema/pack.schema.json",
+  "library": "three",
+  "language": "javascript",
+  "packages": [
+    "three"
+  ],
+  "globals": [
+    "THREE"
+  ],
+  "mentions": "three",
+  "companions": [
+    "^@react-three/"
+  ],
+  "latestChecked": "0.188.0",
+  "versionLabel": "r{minor}",
+  "revisionPrefix": "0.",
+  "modules": [
+    {
+      "pattern": "^three/(?:addons|examples/jsm)/?$",
+      "path": "examples/jsm/Addons.js"
+    },
+    {
+      "pattern": "^three/addons/(?<rest>.+)$",
+      "path": "examples/jsm/$rest"
+    },
+    {
+      "pattern": "^three/build/three\\.(?:module|cjs|core)(?:\\.min)?(?:\\.js)?$",
+      "path": ""
+    },
+    {
+      "pattern": "^three/src/Three(?:\\.js)?$",
+      "path": ""
+    },
+    {
+      "pattern": "^three/(?<rest>.+)$",
+      "path": "$rest"
+    },
+    {
+      "pattern": "^three$",
+      "path": ""
+    },
+    {
+      "pattern": "^https?://.*?/(?:npm/|\\*?)three@(?<version>\\d+\\.\\d+\\.\\d+)/(?:addons|examples/jsm)/(?<rest>[^?#]+)",
+      "path": "examples/jsm/$rest"
+    },
+    {
+      "pattern": "^https?://.*?/(?:npm/|\\*?)three@(?<version>\\d+\\.\\d+\\.\\d+)/build/three\\.(?:module|cjs|core)(?:\\.min)?\\.js",
+      "path": ""
+    },
+    {
+      "pattern": "^https?://.*?/(?:npm/|\\*?)three@(?<version>\\d+\\.\\d+\\.\\d+)/(?<rest>[^?#]+)",
+      "path": "$rest"
+    },
+    {
+      "pattern": "^https?://.*?/(?:npm/|\\*?)three@(?<version>\\d+\\.\\d+\\.\\d+)(?:[?#].*)?$",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:https?:)?//cdnjs\\.cloudflare\\.com/ajax/libs/three\\.js/(?<version>r?\\d[\\d.]*)/three\\.module(?:\\.min)?\\.js",
+      "path": ""
+    },
+    {
+      "pattern": "^(?:https?:)?//cdnjs\\.cloudflare\\.com/ajax/libs/three\\.js/(?<version>r?\\d[\\d.]*)/(?<rest>three(?:\\.min)?\\.js)",
+      "path": "build/$rest"
+    },
+    {
+      "pattern": "^(?:https?:)?//.*/three(?:\\.js)?/(?:master/|dev/)?(?<rest>(?:build|examples)/[^?#]+)",
+      "path": "$rest"
+    },
+    {
+      "pattern": "^\\.{0,2}/.*(?:node_modules/)three/(?<rest>(?:build|examples)/[^?#]+)",
+      "path": "$rest"
+    },
+    {
+      "pattern": "^\\.{0,2}/(?:.*/)?three\\.module(?:\\.min)?\\.js$",
+      "path": ""
+    },
+    {
+      "pattern": "^\\.{0,2}/(?:.*/)?jsm/(?<rest>(?:controls|loaders|postprocessing|shaders|utils|geometries|objects|renderers|lights|math|misc|exporters|environments|webxr|nodes)/[^?#]+)$",
+      "path": "examples/jsm/$rest"
+    }
+  ],
+  "fluent": "^(clone|copy|set|setCrossOrigin|setPath|rotateX|rotateY|rotateZ|translate|scale|center|applyMatrix4|fromArray|normalize|multiply)$",
+  "names": {},
+  "types": {
+    "WebGLRenderer": {},
+    "WebGL1Renderer": {
+      "extends": "WebGLRenderer"
+    },
+    "DataTexture": {
+      "extends": "Texture"
+    },
+    "CanvasTexture": {
+      "extends": "Texture"
+    },
+    "VideoTexture": {
+      "extends": "Texture"
+    },
+    "CubeTexture": {
+      "extends": "Texture"
+    },
+    "CompressedTexture": {
+      "extends": "Texture"
+    },
+    "DepthTexture": {
+      "extends": "Texture"
+    },
+    "Data3DTexture": {
+      "extends": "Texture"
+    },
+    "DataArrayTexture": {
+      "extends": "Texture"
+    },
+    "FramebufferTexture": {
+      "extends": "Texture"
+    },
+    "TextureLoader": {
+      "returns": {
+        "load": "Texture"
+      }
+    },
+    "CubeTextureLoader": {
+      "returns": {
+        "load": "CubeTexture"
+      }
+    },
+    "WebGLRenderTarget": {
+      "props": {
+        "texture": "Texture"
+      }
+    },
+    "WebGLCubeRenderTarget": {
+      "extends": "WebGLRenderTarget"
+    },
+    "Material": {
+      "props": {
+        "map": "Texture",
+        "envMap": "Texture",
+        "emissiveMap": "Texture",
+        "normalMap": "Texture",
+        "aoMap": "Texture",
+        "roughnessMap": "Texture",
+        "metalnessMap": "Texture",
+        "specularMap": "Texture",
+        "matcap": "Texture"
+      }
+    },
+    "MeshBasicMaterial": {
+      "extends": "Material"
+    },
+    "MeshStandardMaterial": {
+      "extends": "Material"
+    },
+    "MeshLambertMaterial": {
+      "extends": "Material"
+    },
+    "MeshPhongMaterial": {
+      "extends": "Material"
+    },
+    "MeshToonMaterial": {
+      "extends": "Material"
+    },
+    "MeshNormalMaterial": {
+      "extends": "Material"
+    },
+    "MeshDepthMaterial": {
+      "extends": "Material"
+    },
+    "MeshDistanceMaterial": {
+      "extends": "Material"
+    },
+    "MeshMatcapMaterial": {
+      "extends": "Material"
+    },
+    "ShaderMaterial": {
+      "extends": "Material"
+    },
+    "PointsMaterial": {
+      "extends": "Material"
+    },
+    "LineBasicMaterial": {
+      "extends": "Material"
+    },
+    "SpriteMaterial": {
+      "extends": "Material"
+    },
+    "ShadowMaterial": {
+      "extends": "Material"
+    },
+    "MeshPhysicalMaterial": {
+      "extends": "MeshStandardMaterial"
+    },
+    "RawShaderMaterial": {
+      "extends": "ShaderMaterial"
+    },
+    "LineDashedMaterial": {
+      "extends": "LineBasicMaterial"
+    },
+    "Object3D": {
+      "props": {
+        "quaternion": "Quaternion",
+        "matrix": "Matrix4",
+        "matrixWorld": "Matrix4",
+        "parent": "Object3D"
+      }
+    },
+    "Scene": {
+      "extends": "Object3D"
+    },
+    "Group": {
+      "extends": "Object3D"
+    },
+    "Camera": {
+      "extends": "Object3D"
+    },
+    "Light": {
+      "extends": "Object3D"
+    },
+    "Bone": {
+      "extends": "Object3D"
+    },
+    "Sprite": {
+      "extends": "Object3D"
+    },
+    "LOD": {
+      "extends": "Object3D"
+    },
+    "Audio": {
+      "extends": "Object3D"
+    },
+    "PerspectiveCamera": {
+      "extends": "Camera"
+    },
+    "OrthographicCamera": {
+      "extends": "Camera"
+    },
+    "Mesh": {
+      "extends": "Object3D",
+      "props": {
+        "geometry": "BufferGeometry",
+        "material": "Material"
+      }
+    },
+    "SkinnedMesh": {
+      "extends": "Mesh"
+    },
+    "InstancedMesh": {
+      "extends": "Mesh"
+    },
+    "Line": {
+      "extends": "Object3D",
+      "props": {
+        "geometry": "BufferGeometry",
+        "material": "Material"
+      }
+    },
+    "LineSegments": {
+      "extends": "Line"
+    },
+    "LineLoop": {
+      "extends": "Line"
+    },
+    "Points": {
+      "extends": "Object3D",
+      "props": {
+        "geometry": "BufferGeometry",
+        "material": "Material"
+      }
+    },
+    "InstancedBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "BoxGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "BoxBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CapsuleGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CapsuleBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CircleGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CircleBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ConeGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ConeBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CylinderGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "CylinderBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "DodecahedronGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "DodecahedronBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ExtrudeGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ExtrudeBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "IcosahedronGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "IcosahedronBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "LatheGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "LatheBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "OctahedronGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "OctahedronBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "PlaneGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "PlaneBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "PolyhedronGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "PolyhedronBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "RingGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "RingBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ShapeGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "ShapeBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "SphereGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "SphereBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TetrahedronGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TetrahedronBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TorusGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TorusBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TorusKnotGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TorusKnotBufferGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TubeGeometry": {
+      "extends": "BufferGeometry"
+    },
+    "TubeBufferGeometry": {
+      "extends": "BufferGeometry"
+    }
+  },
+  "rules": [
+    {
+      "id": "renderer-output-encoding",
+      "title": "WebGLRenderer.outputEncoding became outputColorSpace",
+      "deprecated": "0.152.0",
+      "removed": "0.162.0",
+      "match": [
+        {
+          "member": "outputEncoding",
+          "on": "WebGLRenderer",
+          "loose": true
+        }
+      ],
+      "fix": "Set renderer.outputColorSpace instead, or delete the line: sRGB output is already the default. After the removal the old line is ignored without any message.",
+      "sources": [
+        {
+          "title": "Migration Guide, 151 to 152",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#151--152"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderers/WebGLRenderer.js",
+          "text": "set outputEncoding|this\\.outputEncoding"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.outputEncoding = 3001;"
+          },
+          {
+            "version": "0.155.0",
+            "code": "import * as THREE from 'three';\nexport function setup(gl) { gl.outputEncoding = 3001; }"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.outputEncoding = THREE.sRGBEncoding;"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.outputColorSpace = THREE.SRGBColorSpace;"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst video = { outputEncoding: 'h264' };\nconsole.log(video.outputEncoding);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "texture-encoding",
+      "title": "Texture.encoding became Texture.colorSpace",
+      "deprecated": "0.152.0",
+      "removed": "0.162.0",
+      "match": [
+        {
+          "member": "encoding",
+          "on": "Texture"
+        },
+        {
+          "option": "encoding",
+          "of": [
+            "WebGLRenderTarget",
+            "WebGLCubeRenderTarget"
+          ]
+        }
+      ],
+      "fix": "Use texture.colorSpace = THREE.SRGBColorSpace for color maps. Leave data maps such as normal and roughness maps alone.",
+      "sources": [
+        {
+          "title": "Migration Guide, 151 to 152",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#151--152"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/textures/Texture.js",
+          "text": "encoding"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst map = new THREE.TextureLoader().load('a.png');\nmap.encoding = 3001;"
+          },
+          {
+            "version": "0.152.0",
+            "code": "import * as THREE from 'three';\nconst t = new THREE.CanvasTexture(canvas);\nt.encoding = 3001;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.151.0",
+            "code": "import * as THREE from 'three';\nconst t = new THREE.Texture();\nt.encoding = THREE.sRGBEncoding;"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst file = { encoding: 'utf8' };\nfile.encoding = 'latin1';"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst map = new THREE.TextureLoader().load('a.png');\nmap.colorSpace = THREE.SRGBColorSpace;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "encoding-constants",
+      "title": "sRGBEncoding and LinearEncoding were replaced by color space constants",
+      "deprecated": "0.152.0",
+      "removed": "0.162.0",
+      "match": [
+        {
+          "symbol": [
+            "sRGBEncoding",
+            "LinearEncoding"
+          ]
+        }
+      ],
+      "fix": "Use THREE.SRGBColorSpace, or THREE.LinearSRGBColorSpace for linear output.",
+      "sources": [
+        {
+          "title": "Migration Guide, 151 to 152",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#151--152"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.162.0",
+            "code": "import { sRGBEncoding } from 'three';\nconsole.log(sRGBEncoding);"
+          },
+          {
+            "version": "0.152.0",
+            "code": "import * as THREE from 'three';\nconst e = THREE.LinearEncoding;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.151.0",
+            "code": "import * as THREE from 'three';\nconst e = THREE.sRGBEncoding;"
+          },
+          {
+            "version": "0.165.0",
+            "code": "const THREE = { sRGBEncoding: 1 };\nconsole.log(THREE.sRGBEncoding);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "color-space-too-early",
+      "title": "outputColorSpace and Texture.colorSpace arrived in r152",
+      "added": "0.152.0",
+      "match": [
+        {
+          "member": "outputColorSpace",
+          "on": "WebGLRenderer"
+        },
+        {
+          "member": "colorSpace",
+          "on": "Texture",
+          "written": true
+        }
+      ],
+      "fix": "Use outputColorSpace and colorSpace.",
+      "before": "On this version set renderer.outputEncoding and texture.encoding to THREE.sRGBEncoding. The newer property is ignored without any message.",
+      "sources": [
+        {
+          "title": "Migration Guide, 151 to 152",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#151--152"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/textures/Texture.js",
+          "text": "colorSpace"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.outputColorSpace = 'srgb';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.152.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.outputColorSpace = 'srgb';"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst c = canvas.getContext('2d');\nc.colorSpace = 'srgb';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gamma-output",
+      "title": "WebGLRenderer gammaInput, gammaOutput and gammaFactor are gone",
+      "removed": "0.136.0",
+      "match": [
+        {
+          "member": [
+            "gammaInput",
+            "gammaOutput",
+            "gammaFactor"
+          ],
+          "on": "WebGLRenderer",
+          "loose": true
+        },
+        {
+          "symbol": "GammaEncoding"
+        }
+      ],
+      "fix": "Delete the line and use the output setting of your version: outputEncoding up to r151, outputColorSpace from r152.",
+      "sources": [
+        {
+          "title": "Migration Guide, 135 to 136",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#135--136"
+        },
+        {
+          "title": "Migration Guide, r111 to r112",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r111--r112"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderers/WebGLRenderer.js",
+          "text": "this\\.gammaFactor"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.gammaOutput = true;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.130.0",
+            "code": "import * as THREE from 'three';\nconst renderer = new THREE.WebGLRenderer();\nrenderer.gammaFactor = 2.2;"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst settings = { gammaFactor: 2.2 };\nconsole.log(settings.gammaFactor);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "physically-correct-lights",
+      "title": "WebGLRenderer.physicallyCorrectLights was replaced",
+      "deprecated": "0.150.0",
+      "removed": "0.160.0",
+      "match": [
+        {
+          "member": "physicallyCorrectLights",
+          "on": "WebGLRenderer",
+          "loose": true
+        }
+      ],
+      "fix": "Delete the line from r155 on: physical light units are the default there. Between r150 and r154 use useLegacyLights = false.",
+      "sources": [
+        {
+          "title": "Migration Guide, 149 to 150",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#149--150"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderers/WebGLRenderer.js",
+          "text": "physicallyCorrectLights"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.160.0",
+            "code": "import * as THREE from 'three';\nconst r = new THREE.WebGLRenderer();\nr.physicallyCorrectLights = true;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.149.0",
+            "code": "import * as THREE from 'three';\nconst r = new THREE.WebGLRenderer();\nr.physicallyCorrectLights = true;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "use-legacy-lights",
+      "title": "WebGLRenderer.useLegacyLights only existed for a few versions",
+      "added": "0.150.0",
+      "deprecated": "0.155.0",
+      "removed": "0.165.0",
+      "match": [
+        {
+          "member": "useLegacyLights",
+          "on": "WebGLRenderer",
+          "loose": true
+        }
+      ],
+      "fix": "Delete the line and set light intensities in physical units. Scenes that relied on the old mode usually need intensities multiplied by Math.PI.",
+      "before": "On this version use renderer.physicallyCorrectLights = true instead of useLegacyLights = false.",
+      "sources": [
+        {
+          "title": "Migration Guide, 154 to 155",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#154--155"
+        },
+        {
+          "title": "Migration Guide, 149 to 150",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#149--150"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderers/WebGLRenderer.js",
+          "text": "useLegacyLights"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three';\nconst r = new THREE.WebGLRenderer();\nr.useLegacyLights = false;"
+          },
+          {
+            "version": "0.140.0",
+            "code": "import * as THREE from 'three';\nconst r = new THREE.WebGLRenderer();\nr.useLegacyLights = false;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.152.0",
+            "code": "import * as THREE from 'three';\nconst r = new THREE.WebGLRenderer();\nr.useLegacyLights = false;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geometry-class",
+      "title": "The Geometry class was removed",
+      "removed": "0.125.0",
+      "match": [
+        {
+          "symbol": "Geometry"
+        }
+      ],
+      "fix": "Build a THREE.BufferGeometry and set its position attribute, or call setFromPoints() with an array of vectors.",
+      "sources": [
+        {
+          "title": "Migration Guide, r124 to r125",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r124--r125"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.Geometry();\ng.vertices.push(new THREE.Vector3());"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.124.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.Geometry();"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.BufferGeometry();"
+          }
+        ]
+      }
+    },
+    {
+      "id": "face3",
+      "title": "Face3 was removed together with Geometry",
+      "removed": "0.126.0",
+      "match": [
+        {
+          "symbol": "Face3"
+        }
+      ],
+      "fix": "Describe faces with BufferGeometry.setIndex([a, b, c, ...]).",
+      "sources": [
+        {
+          "title": "Migration Guide, r125 to r126",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r125--r126"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.140.0",
+            "code": "import { Face3 } from 'three';\nconst f = new Face3(0, 1, 2);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.120.0",
+            "code": "import * as THREE from 'three';\nconst f = new THREE.Face3(0, 1, 2);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "buffer-geometry-alias",
+      "title": "BoxBufferGeometry and the other *BufferGeometry aliases are gone",
+      "deprecated": "0.145.0",
+      "removed": "0.154.0",
+      "match": [
+        {
+          "symbol": [
+            "BoxBufferGeometry",
+            "CapsuleBufferGeometry",
+            "CircleBufferGeometry",
+            "ConeBufferGeometry",
+            "CylinderBufferGeometry",
+            "DodecahedronBufferGeometry",
+            "ExtrudeBufferGeometry",
+            "IcosahedronBufferGeometry",
+            "LatheBufferGeometry",
+            "OctahedronBufferGeometry",
+            "PlaneBufferGeometry",
+            "PolyhedronBufferGeometry",
+            "RingBufferGeometry",
+            "ShapeBufferGeometry",
+            "SphereBufferGeometry",
+            "TetrahedronBufferGeometry",
+            "TorusBufferGeometry",
+            "TorusKnotBufferGeometry",
+            "TubeBufferGeometry"
+          ]
+        }
+      ],
+      "fix": "Drop \"Buffer\" from the name, for example THREE.BoxGeometry. It is the same class.",
+      "sources": [
+        {
+          "title": "Migration Guide, 144 to 145",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#144--145"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "build/three.module.js",
+          "text": "BoxBufferGeometry"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.160.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.BoxBufferGeometry(1, 1, 1);"
+          },
+          {
+            "version": "0.160.0",
+            "code": "import { Canvas } from '@react-three/fiber';\nexport const A = () => <mesh><boxBufferGeometry args={[1, 1, 1]} /></mesh>;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.140.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.BoxBufferGeometry(1, 1, 1);"
+          },
+          {
+            "version": "0.160.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.InstancedBufferGeometry();"
+          }
+        ]
+      }
+    },
+    {
+      "id": "capsule-geometry-too-early",
+      "title": "CapsuleGeometry arrived in r139",
+      "added": "0.139.0",
+      "match": [
+        {
+          "symbol": "CapsuleGeometry"
+        }
+      ],
+      "fix": "Use THREE.CapsuleGeometry.",
+      "before": "This version has no capsule. Combine a cylinder with two spheres, or upgrade to r139 or later.",
+      "sources": [
+        {
+          "title": "Pull request that added CapsuleGeometry",
+          "url": "https://github.com/mrdoob/three.js/pull/23586"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.128.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.CapsuleGeometry(1, 2);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.139.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.CapsuleGeometry(1, 2);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "merge-buffer-geometries",
+      "title": "BufferGeometryUtils.mergeBufferGeometries was renamed",
+      "deprecated": "0.151.0",
+      "removed": "0.161.0",
+      "match": [
+        {
+          "symbol": [
+            "mergeBufferGeometries",
+            "mergeBufferAttributes"
+          ],
+          "module": "examples/jsm/utils/BufferGeometryUtils.js"
+        },
+        {
+          "symbol": [
+            "BufferGeometryUtils.mergeBufferGeometries",
+            "BufferGeometryUtils.mergeBufferAttributes"
+          ],
+          "module": [
+            "",
+            "examples/jsm/Addons.js",
+            "examples/jsm/utils/BufferGeometryUtils.js"
+          ]
+        }
+      ],
+      "fix": "Call mergeGeometries() or mergeAttributes().",
+      "sources": [
+        {
+          "title": "Migration Guide, 150 to 151",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#150--151"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/utils/BufferGeometryUtils.js",
+          "text": "mergeBufferGeometries"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.165.0",
+            "code": "import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';\nBufferGeometryUtils.mergeBufferGeometries([]);"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import { mergeBufferGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils';\nmergeBufferGeometries([]);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.150.0",
+            "code": "import { mergeBufferGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import { mergeBufferGeometries } from 'three-stdlib';\nmergeBufferGeometries([]);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "merge-geometries-too-early",
+      "title": "mergeGeometries is the r151 name",
+      "added": "0.151.0",
+      "match": [
+        {
+          "symbol": [
+            "mergeGeometries",
+            "mergeAttributes"
+          ],
+          "module": "examples/jsm/utils/BufferGeometryUtils.js"
+        }
+      ],
+      "fix": "Call mergeGeometries().",
+      "before": "On this version the functions are called mergeBufferGeometries() and mergeBufferAttributes().",
+      "sources": [
+        {
+          "title": "Migration Guide, 150 to 151",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#150--151"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/utils/BufferGeometryUtils.js",
+          "text": "function mergeGeometries"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.149.0",
+            "code": "import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.151.0",
+            "code": "import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clock",
+      "title": "Clock is deprecated in favor of Timer",
+      "deprecated": "0.183.0",
+      "match": [
+        {
+          "symbol": "Clock"
+        }
+      ],
+      "fix": "Create a THREE.Timer, call timer.update() once per frame, then read timer.getDelta() and timer.getElapsed().",
+      "sources": [
+        {
+          "title": "Migration Guide, 182 to 183",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#182--183"
+        }
+      ],
+      "evidence": {
+        "deprecated": {
+          "file": "src/core/Clock.js",
+          "text": "@deprecated|deprecated"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.185.0",
+            "code": "import * as THREE from 'three';\nconst clock = new THREE.Clock();"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.182.0",
+            "code": "import * as THREE from 'three';\nconst clock = new THREE.Clock();"
+          },
+          {
+            "version": "0.185.0",
+            "code": "import { Clock } from './clock.js';\nnew Clock();"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timer-too-early",
+      "title": "Timer moved into the core in r179",
+      "added": "0.179.0",
+      "match": [
+        {
+          "symbol": "Timer"
+        }
+      ],
+      "fix": "Import Timer from three.",
+      "before": "On this version use THREE.Clock, or import Timer from three/addons/misc/Timer.js (r160 to r178).",
+      "sources": [
+        {
+          "title": "Migration Guide, 178 to 179",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#178--179"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.170.0",
+            "code": "import { Timer } from 'three';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.180.0",
+            "code": "import { Timer } from 'three';"
+          },
+          {
+            "version": "0.170.0",
+            "code": "import { Timer } from 'three/addons/misc/Timer.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rgbe-loader",
+      "title": "RGBELoader was renamed to HDRLoader",
+      "deprecated": "0.180.0",
+      "match": [
+        {
+          "module": "examples/jsm/loaders/RGBELoader.js"
+        },
+        {
+          "symbol": "RGBELoader",
+          "module": "examples/jsm/Addons.js"
+        }
+      ],
+      "fix": "Import HDRLoader from three/addons/loaders/HDRLoader.js. It is used the same way.",
+      "sources": [
+        {
+          "title": "Migration Guide, 179 to 180",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#179--180"
+        }
+      ],
+      "evidence": {
+        "deprecated": {
+          "file": "examples/jsm/loaders/RGBELoader.js",
+          "text": "deprecated"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.182.0",
+            "code": "import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.170.0",
+            "code": "import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hdr-loader-too-early",
+      "title": "HDRLoader is the r180 name of RGBELoader",
+      "added": "0.180.0",
+      "match": [
+        {
+          "module": "examples/jsm/loaders/HDRLoader.js"
+        },
+        {
+          "symbol": "HDRLoader",
+          "module": "examples/jsm/Addons.js"
+        }
+      ],
+      "fix": "Import HDRLoader.",
+      "before": "On this version the loader is called RGBELoader and lives in three/addons/loaders/RGBELoader.js.",
+      "sources": [
+        {
+          "title": "Migration Guide, 179 to 180",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#179--180"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/loaders/HDRLoader.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.170.0",
+            "code": "import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.180.0",
+            "code": "import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "examples-js-folder",
+      "title": "The examples/js folder was removed",
+      "removed": "0.148.0",
+      "match": [
+        {
+          "module": "examples/js/*"
+        }
+      ],
+      "fix": "Import the same file from three/addons/ as an ES module. Global add-ons such as THREE.OrbitControls no longer exist.",
+      "sources": [
+        {
+          "title": "Migration Guide, 147 to 148",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#147--148"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/js/controls/OrbitControls.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "require('three/examples/js/controls/OrbitControls');"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import 'three/examples/js/loaders/GLTFLoader.js';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.140.0",
+            "code": "require('three/examples/js/controls/OrbitControls');"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-build-file",
+      "title": "three.js and three.min.js are no longer shipped",
+      "deprecated": "0.150.0",
+      "removed": "0.161.0",
+      "match": [
+        {
+          "module": [
+            "build/three.js",
+            "build/three.min.js"
+          ]
+        }
+      ],
+      "fix": "Load build/three.module.js with an import map and <script type=\"module\">, or bundle the npm package.",
+      "sources": [
+        {
+          "title": "Migration Guide, r160 to r161",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r160--r161"
+        },
+        {
+          "title": "Migration Guide, 149 to 150",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#149--150"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "build/three.min.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.165.0",
+            "code": "require('three/build/three.min.js');"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.149.0",
+            "code": "require('three/build/three.min.js');"
+          },
+          {
+            "version": "0.165.0",
+            "code": "import * as THREE from 'three/build/three.module.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inverse-methods",
+      "title": "getInverse() and Quaternion.inverse() became invert()",
+      "deprecated": "0.123.0",
+      "removed": "0.141.0",
+      "match": [
+        {
+          "member": "getInverse",
+          "on": [
+            "Matrix3",
+            "Matrix4"
+          ],
+          "loose": true
+        },
+        {
+          "member": "inverse",
+          "on": "Quaternion",
+          "called": true
+        }
+      ],
+      "fix": "Use a.copy(b).invert() for matrices and quaternion.invert() for quaternions.",
+      "sources": [
+        {
+          "title": "Migration Guide, r122 to r123",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r122--r123"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/Three.Legacy.js",
+          "text": "getInverse"
+        },
+        "deprecated": {
+          "file": "src/Three.Legacy.js",
+          "text": "Quaternion\\.prototype, \\{|Quaternion\\.prototype\\.inverse"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst m = new THREE.Matrix4().getInverse(other);"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst q = new THREE.Quaternion();\nq.inverse();"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.120.0",
+            "code": "import * as THREE from 'three';\nconst m = new THREE.Matrix4().getInverse(other);"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst tf = lib.matrix();\ntf.inverse();"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render-target-and-3d-texture-names",
+      "title": "DataTexture3D, DataTexture2DArray and WebGLMultisampleRenderTarget changed",
+      "deprecated": "0.138.0",
+      "removed": "0.149.0",
+      "match": [
+        {
+          "symbol": [
+            "DataTexture3D",
+            "DataTexture2DArray",
+            "WebGLMultisampleRenderTarget"
+          ]
+        }
+      ],
+      "fix": "Use Data3DTexture, DataArrayTexture, or a WebGLRenderTarget with { samples: 4 }.",
+      "sources": [
+        {
+          "title": "Migration Guide, 137 to 138",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#137--138"
+        }
+      ],
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst t = new THREE.DataTexture3D(d, 1, 1, 1);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.130.0",
+            "code": "import * as THREE from 'three';\nconst t = new THREE.DataTexture3D(d, 1, 1, 1);"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst t = new THREE.Data3DTexture(d, 1, 1, 1);"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-classes-in-core",
+      "title": "TextGeometry, FontLoader and ParametricGeometry moved out of the core",
+      "removed": "0.133.0",
+      "match": [
+        {
+          "symbol": [
+            "TextGeometry",
+            "TextBufferGeometry",
+            "FontLoader",
+            "Font",
+            "ParametricGeometry",
+            "ParametricBufferGeometry"
+          ]
+        }
+      ],
+      "fix": "Import them from three/addons/: geometries/TextGeometry.js, loaders/FontLoader.js, geometries/ParametricGeometry.js.",
+      "sources": [
+        {
+          "title": "Migration Guide, 132 to 133",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#132--133"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/geometries/TextGeometry.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst l = new THREE.FontLoader();"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.130.0",
+            "code": "import * as THREE from 'three';\nconst l = new THREE.FontLoader();"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import { FontLoader } from 'three/addons/loaders/FontLoader.js';\nnew FontLoader();"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-geometry-height",
+      "title": "TextGeometry option height is now depth",
+      "deprecated": "0.163.0",
+      "removed": "0.173.0",
+      "match": [
+        {
+          "option": "height",
+          "of": "TextGeometry"
+        }
+      ],
+      "fix": "Rename the option to depth. When height is ignored the text gets the default depth of 50.",
+      "sources": [
+        {
+          "title": "Migration Guide, 162 to r163",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#162--r163"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/geometries/TextGeometry.js",
+          "text": "parameters\\.height"
+        },
+        "deprecated": {
+          "file": "examples/jsm/geometries/TextGeometry.js",
+          "text": "@deprecated, r163"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.180.0",
+            "code": "import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';\nnew TextGeometry('hi', { font, size: 1, height: 0.2 });"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.150.0",
+            "code": "import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';\nnew TextGeometry('hi', { font, height: 0.2 });"
+          },
+          {
+            "version": "0.180.0",
+            "code": "import * as THREE from 'three';\nconst box = makeBox({ height: 0.2 });"
+          }
+        ]
+      }
+    },
+    {
+      "id": "material-skinning",
+      "title": "Materials no longer have a skinning switch",
+      "removed": "0.129.0",
+      "match": [
+        {
+          "option": "skinning",
+          "of": "Material"
+        },
+        {
+          "member": "skinning",
+          "on": "Material",
+          "written": true
+        }
+      ],
+      "fix": "Delete it. SkinnedMesh works with any material.",
+      "sources": [
+        {
+          "title": "Migration Guide, 128 to 129",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#128--129"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/materials/Material.js",
+          "text": "skinning"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nnew THREE.MeshStandardMaterial({ skinning: true });"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst m = new THREE.MeshBasicMaterial();\nm.skinning = true;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.128.0",
+            "code": "import * as THREE from 'three';\nnew THREE.MeshStandardMaterial({ skinning: true });"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nloadModel({ skinning: true });"
+          }
+        ]
+      }
+    },
+    {
+      "id": "add-attribute",
+      "title": "BufferGeometry addAttribute and removeAttribute were renamed",
+      "deprecated": "0.110.0",
+      "removed": "0.141.0",
+      "match": [
+        {
+          "member": [
+            "addAttribute",
+            "removeAttribute"
+          ],
+          "on": "BufferGeometry"
+        }
+      ],
+      "fix": "Call setAttribute() or deleteAttribute().",
+      "sources": [
+        {
+          "title": "Migration Guide, r109 to r110",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#r109--r110"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/Three.Legacy.js",
+          "text": "addAttribute"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.BufferGeometry();\ng.addAttribute('position', a);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.108.0",
+            "code": "import * as THREE from 'three';\nconst g = new THREE.BufferGeometry();\ng.addAttribute('position', a);"
+          },
+          {
+            "version": "0.150.0",
+            "code": "import * as THREE from 'three';\ndocument.body.removeAttribute('class');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcf-soft-shadow-map",
+      "title": "PCFSoftShadowMap no longer has its own filter",
+      "deprecated": "0.182.0",
+      "match": [
+        {
+          "symbol": "PCFSoftShadowMap"
+        }
+      ],
+      "fix": "Use THREE.PCFShadowMap, which is soft now. The old constant still exists but falls back to PCFShadowMap with a console warning.",
+      "sources": [
+        {
+          "title": "Migration Guide, 181 to 182",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#181--182"
+        }
+      ],
+      "evidence": {
+        "deprecated": {
+          "file": "src/renderers/webgl/WebGLShadowMap.js",
+          "text": "PCFSoftShadowMap has been"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.184.0",
+            "code": "import * as THREE from 'three';\nconst type = THREE.PCFSoftShadowMap;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.170.0",
+            "code": "import * as THREE from 'three';\nconst type = THREE.PCFSoftShadowMap;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transform-controls-in-scene",
+      "title": "TransformControls is no longer an object you add to the scene",
+      "removed": "0.169.0",
+      "match": [
+        {
+          "member": "add",
+          "on": "Object3D",
+          "args": [
+            {
+              "index": 0,
+              "type": "TransformControls"
+            }
+          ]
+        },
+        {
+          "member": "add",
+          "loose": true,
+          "args": [
+            {
+              "index": 0,
+              "type": "TransformControls"
+            }
+          ]
+        }
+      ],
+      "fix": "Add scene.add(controls.getHelper()) instead.",
+      "sources": [
+        {
+          "title": "Migration Guide, 168 to 169",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#168--169"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/controls/TransformControls.js",
+          "text": "class TransformControls extends Object3D"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.170.0",
+            "code": "import * as THREE from 'three';\nimport { TransformControls } from 'three/addons/controls/TransformControls.js';\nconst scene = new THREE.Scene();\nconst c = new TransformControls(camera, el);\nscene.add(c);"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.168.0",
+            "code": "import * as THREE from 'three';\nimport { TransformControls } from 'three/addons/controls/TransformControls.js';\nconst scene = new THREE.Scene();\nscene.add(new TransformControls(camera, el));"
+          },
+          {
+            "version": "0.170.0",
+            "code": "import * as THREE from 'three';\nimport { TransformControls } from 'three/addons/controls/TransformControls.js';\nconst scene = new THREE.Scene();\nconst c = new TransformControls(camera, el);\nscene.add(c.getHelper());"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webgl-postprocessing-r188",
+      "title": "Several WebGL post-processing files were removed in r188",
+      "removed": "0.188.0",
+      "match": [
+        {
+          "module": [
+            "examples/jsm/postprocessing/SSAOPass.js",
+            "examples/jsm/postprocessing/SAOPass.js",
+            "examples/jsm/postprocessing/GTAOPass.js",
+            "examples/jsm/postprocessing/SSRPass.js",
+            "examples/jsm/postprocessing/TAARenderPass.js",
+            "examples/jsm/postprocessing/SavePass.js",
+            "examples/jsm/shaders/GammaCorrectionShader.js",
+            "examples/jsm/shaders/SSAOShader.js",
+            "examples/jsm/shaders/SAOShader.js",
+            "examples/jsm/shaders/GTAOShader.js",
+            "examples/jsm/shaders/ACESFilmicToneMappingShader.js"
+          ]
+        },
+        {
+          "symbol": [
+            "SSAOPass",
+            "SAOPass",
+            "GTAOPass",
+            "SSRPass",
+            "TAARenderPass",
+            "SavePass",
+            "GammaCorrectionShader",
+            "SSAOShader",
+            "SAOShader",
+            "GTAOShader",
+            "ACESFilmicToneMappingShader"
+          ],
+          "module": "examples/jsm/Addons.js"
+        }
+      ],
+      "fix": "Use OutputPass in place of GammaCorrectionShader and SSAARenderPass in place of TAARenderPass. Ambient occlusion and reflection passes only continue as nodes for WebGPURenderer, so keep r187 if you need them with WebGLRenderer.",
+      "sources": [
+        {
+          "title": "Migration Guide, 187 to 188",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#187--188"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/postprocessing/SSAOPass.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.188.0",
+            "code": "import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';"
+          },
+          {
+            "version": "0.188.0",
+            "code": "import { GammaCorrectionShader } from 'three/addons/shaders/GammaCorrectionShader.js';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.187.0",
+            "code": "import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';"
+          },
+          {
+            "version": "0.188.0",
+            "code": "import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webgpu-old-paths",
+      "title": "WebGPURenderer and TSL are no longer imported from the examples folder",
+      "removed": "0.167.0",
+      "match": [
+        {
+          "module": [
+            "nodes",
+            "examples/jsm/nodes/*",
+            "examples/jsm/renderers/webgpu/*"
+          ]
+        }
+      ],
+      "fix": "Import renderer and node materials from three/webgpu, and shader functions from three/tsl.",
+      "sources": [
+        {
+          "title": "Migration Guide, 166 to r167",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#166--r167"
+        },
+        {
+          "title": "Migration Guide, 170 to 171",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#170--171"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "examples/jsm/renderers/webgpu/WebGPURenderer.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.170.0",
+            "code": "import WebGPURenderer from 'three/addons/renderers/webgpu/WebGPURenderer.js';"
+          },
+          {
+            "version": "0.170.0",
+            "code": "import { color } from 'three/nodes';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.160.0",
+            "code": "import WebGPURenderer from 'three/addons/renderers/webgpu/WebGPURenderer.js';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webgpu-entry-too-early",
+      "title": "three/webgpu and three/tsl arrived in r167",
+      "added": "0.167.0",
+      "match": [
+        {
+          "module": [
+            "webgpu",
+            "tsl"
+          ]
+        }
+      ],
+      "fix": "Import from three/webgpu.",
+      "before": "On this version import from three/addons/renderers/webgpu/ and three/nodes, or upgrade: the old node system changed a lot.",
+      "sources": [
+        {
+          "title": "Migration Guide, 166 to r167",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#166--r167"
+        },
+        {
+          "title": "Migration Guide, 170 to 171",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#170--171"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "build/three.webgpu.js"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.160.0",
+            "code": "import * as THREE from 'three/webgpu';"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.171.0",
+            "code": "import * as THREE from 'three/webgpu';"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shader-chunk-names",
+      "title": "Shader chunks encodings_fragment and output_fragment were renamed",
+      "deprecated": "0.154.0",
+      "removed": "0.164.0",
+      "match": [
+        {
+          "text": "#include\\s*<(encodings_fragment|output_fragment)>"
+        }
+      ],
+      "fix": "Use #include <colorspace_fragment> and #include <opaque_fragment>.",
+      "sources": [
+        {
+          "title": "Migration Guide, 153 to 154",
+          "url": "https://github.com/mrdoob/three.js/wiki/Migration-Guide#153--154"
+        }
+      ],
+      "evidence": {
+        "exists": {
+          "file": "src/renderers/webgl/WebGLProgram.js",
+          "text": "'encodings_fragment'"
+        },
+        "deprecated": {
+          "file": "src/renderers/webgl/WebGLProgram.js",
+          "text": "'encodings_fragment'"
+        }
+      },
+      "tests": {
+        "hit": [
+          {
+            "version": "0.170.0",
+            "code": "export const frag = `void main() {\n  #include <encodings_fragment>\n}`;"
+          }
+        ],
+        "miss": [
+          {
+            "version": "0.150.0",
+            "code": "export const frag = `#include <encodings_fragment>`;"
+          },
+          {
+            "version": "0.170.0",
+            "code": "export const frag = `#include <colorspace_fragment>`;"
+          }
+        ]
+      }
+    }
+  ]
+}
