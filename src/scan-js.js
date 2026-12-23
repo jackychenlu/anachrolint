@@ -226,8 +226,12 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
       case 'ImportExpression':
         if (node.source.type === 'StringLiteral') library(node.source.value);
         break;
-      case 'Identifier':
-        if (pack.globals.includes(node.name)) usesLibrary = usesLibrary || 'maybe';
+      case 'MemberExpression':
+      case 'OptionalMemberExpression':
+        if (pack.globals.includes(nameOf(node.object))) usesLibrary ||= 'maybe';
+        break;
+      case 'TSQualifiedName':
+        if (pack.globals.includes(nameOf(node.left))) usesLibrary ||= 'maybe';
         break;
     }
     for (const child of children(node)) collect(child, inner, innerClass, innerThis);

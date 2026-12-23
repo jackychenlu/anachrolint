@@ -32,6 +32,10 @@ export function scanText(file, text, pack, parts = extract(file, text)) {
   const facts = [];
   const versions = new Set();
   let usesLibrary = false;
+  const note = (found, reference) => {
+    const version = found.version ?? (found.path === '' || found.path.startsWith('build/') ? vendoredVersion(pack, file, reference) : null);
+    if (version) versions.add(version);
+  };
 
   const shader = (value, line) =>
     value.split('\n').forEach((v, i) => facts.push({ kind: 'text', value: v, line: line + i, column: Math.max(0, v.search(/\S/)), text: v.trim().slice(0, 80), guarded: false }));
@@ -39,14 +43,15 @@ export function scanText(file, text, pack, parts = extract(file, text)) {
 
   for (const target of Object.values(parts.importMap)) {
     const found = typeof target === 'string' && resolveModule(pack, target);
-    if (found?.version) versions.add(found.version);
-    if (found) usesLibrary = true;
+    if (!found) continue;
+    usesLibrary = true;
+    note(found, target);
   }
   for (const { src, line, column } of parts.srcs) {
     const found = resolveModule(pack, src);
     if (!found) continue;
     usesLibrary = true;
-    if (found.version) versions.add(found.version);
+    note(found, src);
     facts.push({ kind: 'module', path: found.path, line, column, text: src, guarded: false });
   }
   for (const part of parts.scripts) {
@@ -69,9 +74,21 @@ function mayMatter(pack, text) {
   return pack.mentionsRegex.test(text) || pack.rules.some((r) => r.match.some((m) => m.text && new RegExp(m.text).test(text)));
 }
 
+/** Reads the version out of a copy of the library that is checked in beside a page. */
+function vendoredVersion(pack, file, reference) {
+  if (!pack.versionInBuild || /^(?:[a-z]+:)?\/\//i.test(reference)) return null;
+  const target = path.resolve(path.dirname(file), reference.replace(/^\//, './').replace(/[?#].*$/, ''));
+  if (!fs.statSync(target, { throwIfNoEntry: false })?.isFile()) return null;
+  const text = fs.readFileSync(target, 'utf8');
+  const [, value] = new RegExp(pack.versionInBuild).exec(text) ?? [];
+  if (!value) return null;
+  // Minified builds export a short variable instead of the text itself.
+  return /^['"]/.test(value) ? value.slice(1, -1) : (new RegExp(`\\b(?:const|let|var|,)\\s*${value.replace(/\$/g, '\\$')}\\s*=\\s*["']([\\d.]+)["']`).exec(text)?.[1] ?? null);
+}
+
 /** `128` in `r128` style CDN paths means 0.128.0 for libraries that count that way. */
 function normalizeVersion(pack, version) {
-  if (/^r?\d+$/.test(version) && pack.revisionPrefix) return `${pack.revisionPrefix}${version.replace(/^r/, '')}.0`;
+  if (/^[rv]?\d+$/.test(version) && pack.revisionPrefix) return `${pack.revisionPrefix}${version.replace(/^[rv]/, '')}.0`;
   return parseVersion(version) ? version : null;
 }
 
@@ -108,7 +125,7 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
       const dir = path.dirname(path.resolve(scan.file));
       let found = null;
       if (versions[pack.library]) found = { version: versions[pack.library], from: '--lib' };
-      else if (scan.versions.length === 1) found = { version: normalizeVersion(pack, scan.versions[0]), from: 'URL in the file' };
+      else if (scan.versions.length === 1) found = { version: normalizeVersion(pack, scan.versions[0]), from: 'the page itself' };
       else found = project.resolve(dir, pack.packages) ?? nearestPage(pages, dir, pack);
 
       if (!found?.version) {

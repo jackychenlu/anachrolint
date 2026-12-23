@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { rangeFloor } from './version.js';
+import { compareVersions, rangeFloor } from './version.js';
 
 /**
  * Finds out which version of a package a file is really built against.
@@ -50,12 +50,14 @@ export class ProjectVersions {
   }
 
   #locked(dir, name, range) {
+    const floor = rangeFloor(range);
     for (const up of this.#upwards(dir)) {
       const inside = path.relative(up, dir).split(path.sep).join('/');
       for (const [file, read] of Object.entries(LOCKFILES)) {
         const text = readText(path.join(up, file));
         const version = text && read(text, name, range, inside);
-        if (version) return { version, from: file };
+        // A forgotten lockfile that contradicts package.json is not what gets installed.
+        if (version && !(floor && compareVersions(version, floor) < 0)) return { version, from: file };
       }
     }
     return null;

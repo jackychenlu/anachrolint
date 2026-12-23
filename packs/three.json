@@ -15,6 +15,7 @@
   "latestChecked": "0.188.0",
   "versionLabel": "r{minor}",
   "revisionPrefix": "0.",
+  "versionInBuild": "REVISION\\s*=\\s*([\"']\\d+[\"']|[\\w$]+)",
   "modules": [
     {
       "pattern": "^three/(?:addons|examples/jsm)/?$",
@@ -71,6 +72,14 @@
     {
       "pattern": "^\\.{0,2}/.*(?:node_modules/)three/(?<rest>(?:build|examples)/[^?#]+)",
       "path": "$rest"
+    },
+    {
+      "pattern": "^(?:\\.{0,2}/)?(?:[^:]*/)?three(?:js|\\.js)?/(?<version>[rv]\\d+)/(?<rest>three(?:\\.min)?\\.js)$",
+      "path": "build/$rest"
+    },
+    {
+      "pattern": "^(?:\\.{0,2}/)?(?:[^:]*/)?(?<rest>three(?:\\.min)?\\.js)$",
+      "path": "build/$rest"
     },
     {
       "pattern": "^\\.{0,2}/(?:.*/)?three\\.module(?:\\.min)?\\.js$",
@@ -1600,6 +1609,10 @@
             {
               "index": 0,
               "type": "TransformControls"
+            },
+            {
+              "index": 1,
+              "absent": true
             }
           ]
         }
@@ -1632,6 +1645,10 @@
           {
             "version": "0.170.0",
             "code": "import * as THREE from 'three';\nimport { TransformControls } from 'three/addons/controls/TransformControls.js';\nconst scene = new THREE.Scene();\nconst c = new TransformControls(camera, el);\nscene.add(c.getHelper());"
+          },
+          {
+            "version": "0.170.0",
+            "code": "import { TransformControls } from 'three/addons/controls/TransformControls.js';\nconst c = new TransformControls(camera, el);\ngui.add(c, 'enabled');"
           }
         ]
       }
