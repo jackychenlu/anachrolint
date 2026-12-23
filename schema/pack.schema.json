@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "anachrolint rule pack",
+  "type": "object",
+  "required": ["library", "language", "packages", "latestChecked", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "library": { "type": "string", "description": "Short name, the first half of every rule id" },
+    "language": { "enum": ["javascript", "gdscript", "csharp"], "description": "Which scanner produces the facts. Only javascript exists so far" },
+    "packages": { "type": "array", "items": { "type": "string" }, "description": "Names to look for in lockfiles" },
+    "globals": { "type": "array", "items": { "type": "string" }, "description": "Global variables that hold the library, such as THREE" },
+    "mentions": { "type": "string", "description": "Files that do not match this pattern are skipped without parsing" },
+    "companions": { "type": "array", "items": { "type": "string" }, "description": "Imports that show the library is in use without naming it" },
+    "oldest": { "type": "string", "description": "Projects on older versions are reported as not checked" },
+    "latestChecked": { "type": "string", "description": "Newest release the rules were reviewed against" },
+    "versionLabel": { "type": "string", "description": "How to print a version, with {major}, {minor} and {patch}" },
+    "revisionPrefix": { "type": "string", "description": "Turns r128 into 0.128.0" },
+    "versionInBuild": { "type": "string", "description": "Finds the version inside a copy of the library" },
+    "modules": {
+      "type": "array",
+      "description": "Import paths and URLs, first match wins. $name inserts a named group, a group called version pins the file",
+      "items": { "type": "object", "required": ["pattern", "path"], "additionalProperties": false, "properties": { "pattern": { "type": "string" }, "path": { "type": "string" } } }
+    },
+    "fluent": { "type": "string", "description": "Methods that return the object they were called on" },
+    "names": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Variable names that suggest a type when nothing better is known. Findings become 'likely'" },
+    "types": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": { "extends": { "type": "string" }, "props": { "type": "object", "additionalProperties": { "type": "string" } }, "returns": { "type": "object", "additionalProperties": { "type": "string" } } }
+      }
+    },
+    "rules": { "type": "array", "items": { "$ref": "#/definitions/rule" } }
+  },
+  "definitions": {
+    "names": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }] },
+    "matcher": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module": { "$ref": "#/definitions/names" },
+        "symbol": { "$ref": "#/definitions/names" },
+        "jsx": { "type": "boolean" },
+        "member": { "$ref": "#/definitions/names" },
+        "on": { "$ref": "#/definitions/names" },
+        "loose": { "type": "boolean" },
+        "called": { "type": "boolean" },
+        "written": { "type": "boolean" },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index"],
+            "additionalProperties": false,
+            "properties": { "index": { "type": "integer" }, "kind": { "$ref": "#/definitions/names" }, "matches": { "type": "string" }, "type": { "type": "string" }, "absent": { "type": "boolean" } }
+          }
+        },
+        "option": { "$ref": "#/definitions/names" },
+        "of": { "$ref": "#/definitions/names" },
+        "text": { "type": "string" }
+      }
+    },
+    "evidence": { "type": "object", "required": ["file"], "additionalProperties": false, "properties": { "file": { "type": "string" }, "text": { "type": "string" } } },
+    "case": { "type": "object", "required": ["version", "code"], "additionalProperties": false, "properties": { "version": { "type": "string" }, "code": { "type": "string" }, "file": { "type": "string" } } },
+    "rule": {
+      "type": "object",
+      "required": ["id", "title", "match", "fix", "sources", "tests"],
+      "anyOf": [{ "required": ["added"] }, { "required": ["changed"] }, { "required": ["deprecated"] }, { "required": ["removed"] }],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string" },
+        "added": { "type": "string" },
+        "changed": { "type": "string" },
+        "deprecated": { "type": "string" },
+        "removed": { "type": "string" },
+        "match": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/matcher" } },
+        "unless": { "type": "array", "items": { "$ref": "#/definitions/matcher" } },
+        "fix": { "type": "string" },
+        "before": { "type": "string", "description": "What to write on versions older than `added`" },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["title", "url"], "additionalProperties": false, "properties": { "title": { "type": "string" }, "url": { "type": "string" } } } },
+        "evidence": { "type": "object", "additionalProperties": false, "properties": { "exists": { "$ref": "#/definitions/evidence" }, "deprecated": { "$ref": "#/definitions/evidence" }, "changed": { "$ref": "#/definitions/evidence" } } },
+        "tests": { "type": "object", "required": ["hit", "miss"], "additionalProperties": false, "properties": { "hit": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/case" } }, "miss": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/case" } } } }
+      }
+    }
+  }
+}

@@ -19,7 +19,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "verify-packs": "node scripts/verify-packs.mjs"
+    "verify-packs": "node scripts/verify-packs.mjs",
+    "example": "node bin/anachrolint.js examples"
   },
   "keywords": [
     "threejs",

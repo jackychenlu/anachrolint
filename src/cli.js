@@ -124,6 +124,7 @@ export function run(argv, { write = console.log, writeError = console.error, cwd
     if (values.help) return write(HELP), 0;
     if (values.version) return write(JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version), 0;
     const packs = loadPacks((values.pack ?? []).map((p) => path.resolve(cwd, p)));
+    for (const p of packs) if (p.language !== 'javascript') throw new UsageError(`The ${p.library} rules are for ${p.language}, and there is no scanner for that yet.`);
     if (values.rules) return printRules(packs, write), 0;
 
     const targets = positionals.length ? positionals : ['.'];

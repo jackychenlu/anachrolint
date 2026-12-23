@@ -1,0 +1,8 @@
+<!doctype html>
+<!-- Written for a new three.js, on a page that loads r128. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  const renderer = new THREE.WebGLRenderer();
+  renderer.outputColorSpace = 'srgb';
+  const pill = new THREE.Mesh(new THREE.CapsuleGeometry(1, 2), new THREE.MeshNormalMaterial());
+</script>
