@@ -12,6 +12,13 @@
   "companions": [],
   "oldest": "3.0.0",
   "latestChecked": "4.3.0",
+  "renamed": {
+    "Animation": "Use Phaser.Animations.",
+    "EventEmitter": "Use Phaser.Events.EventEmitter.",
+    "Physics.Impact": "Impact physics is gone. Use Arcade or Matter physics."
+  },
+  "docs": "https://docs.phaser.io/",
+  "releaseNotes": "https://github.com/phaserjs/phaser/releases/tag/v{label}",
   "versionLabel": "{major}.{minor}.{patch}",
   "versionInBuild": "VERSION:\\s*([\"']\\d+\\.\\d+\\.\\d+[^\"']*[\"']|[\\w$]+)",
   "modules": [

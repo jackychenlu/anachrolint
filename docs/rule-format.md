@@ -47,6 +47,12 @@ A rule can use several, for example `preFX`, which was added in 3.60 and removed
 
 `evidence` tells `npm run verify-packs` where to look in the npm package: `exists` for `added` and `removed`, `deprecated` and `changed` for the other two. A plain exported symbol of three.js needs no entry.
 
+## Names without a rule
+
+[packs/names/](../packs/names) lists every name that a library exports and the releases it is in, so a name that is simply gone, or not there yet, needs no rule. Write one when there is more to say than that, or when the change is about a method, a property or a meaning. A rule always wins over the table. For a name whose replacement is obvious, one line under `renamed` in the pack is enough.
+
+After a new release run `npm run build-names`, which reads the packages from npm.
+
 ## Adding a rule
 
 1. Find the official note about the change. A rule without one is not accepted.

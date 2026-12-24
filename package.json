@@ -20,6 +20,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "verify-packs": "node scripts/verify-packs.mjs",
+    "build-names": "node scripts/build-names.mjs",
     "example": "node bin/anachrolint.js examples"
   },
   "keywords": [

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { changedLines, listFiles } from './files.js';
 import { checkFiles } from './index.js';
+import { loadNames } from './names.js';
 import { loadPacks } from './packs.js';
 import { parseVersion, versionLabel } from './version.js';
 
@@ -68,6 +69,8 @@ function describe(finding, pack) {
   const at = (v) => versionLabel(pack, v);
   const here = `this project uses ${at(finding.version)}`;
   switch (finding.stage) {
+    case 'unknown':
+      return `is not in any release of ${pack.library} ${finding.rule.endsWith('/unknown-file') ? 'at this path' : 'under this name'}, ${here}`;
     case 'missing':
       return `does not exist before ${at(finding.since)}, ${here}`;
     case 'removed':
@@ -84,7 +87,7 @@ function printText(report, packs, write) {
   let file = null;
   for (const f of report.findings) {
     if (f.file !== file) write(`${file === null ? '' : '\n'}${(file = f.file)}`);
-    const unsure = f.confidence === 'likely' ? ' (likely, the object type could not be worked out)' : '';
+    const unsure = f.confidence === 'likely' ? f.stage === 'unknown' ? ' (likely, unless another script adds it)' : ' (likely, the object type could not be worked out)' : '';
     write(`  ${f.line}:${f.column}  ${f.level}  ${f.code} ${describe(f, packOf(f.library))}${unsure}`);
     write(`      fix: ${f.fix}`);
     write(`      ${f.rule}  ${f.source}`);
@@ -114,6 +117,11 @@ function printRules(packs, write) {
       const spans = ['added', 'changed', 'deprecated', 'removed'].filter((k) => r[k]).map((k) => `${k} ${versionLabel(pack, r[k])}`);
       write(`${pack.library}/${r.id}  [${spans.join(', ')}]  ${r.title}`);
     }
+    const names = loadNames(pack.library);
+    if (!names) continue;
+    const until = `from ${versionLabel(pack, names.releases[0])} to ${versionLabel(pack, names.releases.at(-1))}`;
+    write(`${pack.library}/unknown-name  A name that this version does not have, checked against ${[...names.modules.values()].reduce((n, m) => n + m.size - 1, 0)} names in ${names.releases.length} releases ${until}`);
+    if (names.modules.size > 1) write(`${pack.library}/unknown-file  An add-on file that this version does not have`);
   }
 }
 
