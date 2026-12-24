@@ -8,7 +8,10 @@ import { isCore, lookup, resolveModule } from './packs.js';
  *
  * Fact shapes (all have line, column, text, guarded):
  *   { kind: 'module', path, version }        a file inside the library is loaded
- *   { kind: 'symbol', module, path }         `Geometry`, `Geom.Point`, `Object3D.DefaultUp`
+ *   { kind: 'symbol', module, path, open, type }   `Geometry`, `Geom.Point`, `Object3D.DefaultUp`
+ *       open: the library object may have been extended by other scripts
+ *       whole: '*' or 'default', how the module was imported
+ *       type: the name is only used as a TypeScript type
  *   { kind: 'member', owner, sure, name, args }   property or method on an instance
  *   { kind: 'option', owner, sure, key }     key of an object passed to a constructor or method
  *   { kind: 'text', value }                  string contents, for embedded shader code
@@ -17,6 +20,9 @@ import { isCore, lookup, resolveModule } from './packs.js';
 const SKIP_KEYS = new Set(['loc', 'start', 'end', 'extra', 'errors', 'tokens', 'comments', 'leadingComments', 'trailingComments', 'innerComments']);
 const FUNCTIONS = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression', 'ObjectMethod', 'ClassMethod', 'ClassPrivateMethod']);
 const LOCAL = { t: 'local' };
+
+/** A module of the npm package or a CDN cannot be changed, a file in the project may be a modified copy. */
+const isPackage = (specifier) => !/^[./]/.test(specifier);
 
 function children(node) {
   const out = [];
@@ -160,7 +166,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
       let binding = { kind: 'foreign' };
       if (found) {
         const whole = s.type !== 'ImportSpecifier' || nameOf(s.imported) === 'default';
-        binding = whole ? { kind: 'ns', module: found.path } : { kind: 'sym', module: found.path, path: nameOf(s.imported) };
+        binding = whole ? { kind: 'ns', module: found.path, open: !isPackage(node.source.value), whole: s.type === 'ImportNamespaceSpecifier' ? '*' : 'default' } : { kind: 'sym', module: found.path, path: nameOf(s.imported) };
       }
       scope.declare(s.local.name, binding);
     }
@@ -326,8 +332,8 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
 
   function identifierType(name, ctx) {
     const b = ctx.scope.find(name);
-    if (!b) return pack.globals.includes(name) ? { t: 'ns', module: '' } : null;
-    if (b.kind === 'ns') return { t: 'ns', module: b.module };
+    if (!b) return pack.globals.includes(name) ? { t: 'ns', module: '', open: true } : null;
+    if (b.kind === 'ns') return { t: 'ns', module: b.module, open: b.open, whole: b.whole };
     if (b.kind === 'sym') return { t: 'sym', module: b.module, path: b.path };
     if (b.kind === 'class') return { t: 'class', cls: b.cls };
     if (b.kind === 'local') return LOCAL;
@@ -345,8 +351,8 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         c = up?.t === 'class' ? up.cls : null;
       }
     }
-    if (owner.t === 'ns') return { t: 'sym', module: owner.module, path: name };
-    if (owner.t === 'sym') return { t: 'sym', module: owner.module, path: `${owner.path}.${name}` };
+    if (owner.t === 'ns') return { t: 'sym', module: owner.module, path: name, open: owner.open, whole: owner.whole };
+    if (owner.t === 'sym') return { t: 'sym', module: owner.module, path: `${owner.path}.${name}`, open: owner.open, whole: owner.whole };
     if (owner.t === 'lib') return lib(lookup(pack, owner.type, 'props', name), owner.sure);
     return null;
   }
@@ -393,7 +399,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         const callee = unwrap(node.callee);
         if (nameOf(callee) === 'require' || callee.type === 'Import') {
           const found = node.arguments[0]?.type === 'StringLiteral' && library(node.arguments[0].value);
-          return found ? { t: 'ns', module: found.path } : null;
+          return found ? { t: 'ns', module: found.path, open: callee.type !== 'Import' || !isPackage(node.arguments[0].value) } : null;
         }
         if (!isMember(callee)) return null;
         const owner = typeOf(callee.object, ctx);
@@ -405,7 +411,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
       }
       case 'ImportExpression': {
         const found = node.source.type === 'StringLiteral' && library(node.source.value);
-        return found ? { t: 'ns', module: found.path } : null;
+        return found ? { t: 'ns', module: found.path, open: !isPackage(node.source.value) } : null;
       }
       case 'ConditionalExpression': {
         const a = typeOf(node.consequent, ctx);
@@ -508,12 +514,24 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
 
   const upperFirst = (s) => s[0].toUpperCase() + s.slice(1);
 
+  /** Local names that are used as a value somewhere. TypeScript drops an import that is only used as a type. */
+  const values = new Set();
+  function collectValues(node, parent) {
+    if (/^(TSTypeReference|TSTypeAnnotation|TSTypeParameter|TSInterface|TSTypeAlias|TSClassImplements|TSExpressionWithTypeArguments|TSTypeQuery|Import)/.test(node.type) && node.type !== 'ImportExpression') return;
+    if ((node.type === 'Identifier' || node.type === 'JSXIdentifier') && !(isMember(parent) && parent.property === node && !parent.computed)) values.add(node.name);
+    for (const child of children(node)) collectValues(child, node);
+  }
+  if (syntax.ts) collectValues(program, null);
+  const isType = (declaration, specifier) => [declaration.importKind, declaration.exportKind, specifier.importKind, specifier.exportKind].some((k) => k === 'type' || k === 'typeof') || (Boolean(syntax.ts) && (specifier.type === 'ExportSpecifier' || !values.has(specifier.local.name)));
+
   function emit(node, parent, guards) {
     const ctx = contexts.get(node) ?? { scope: root, cls: null };
     let next = guards;
 
     if (node.type === 'IfStatement' || node.type === 'ConditionalExpression') next = [...guards, availability(node.test)];
     else if (node.type === 'LogicalExpression') next = [...guards, availability(node.left)];
+    else if (node.type === 'BinaryExpression') next = [...guards, availability(node)];
+    else if (node.type === 'UnaryExpression' && node.operator === 'typeof' && isMember(node.argument)) next = [...guards, { everything: false, names: new Set([memberName(node.argument)]), receivers: new Set() }];
 
     switch (node.type) {
       case 'ImportDeclaration':
@@ -524,7 +542,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         add(node.source, { kind: 'module', path: found.path, version: found.version, text: node.source.value }, guards);
         for (const s of node.specifiers ?? []) {
           const name = nameOf(s.imported ?? s.local);
-          if ((s.type === 'ImportSpecifier' || s.type === 'ExportSpecifier') && name !== 'default') add(s, { kind: 'symbol', module: found.path, path: name, text: name }, guards);
+          if ((s.type === 'ImportSpecifier' || s.type === 'ExportSpecifier') && name !== 'default') add(s, { kind: 'symbol', module: found.path, path: name, text: name, open: !isPackage(node.source.value), type: isType(node, s) }, guards);
         }
         if (node.type !== 'ExportNamedDeclaration' || !node.declaration) return;
         break;
@@ -553,7 +571,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
           if (from?.t !== 'ns' && from?.t !== 'sym') break;
           for (const p of node.id.properties) {
             const name = p.type === 'ObjectProperty' && !p.computed && nameOf(p.key);
-            if (name) add(p, { kind: 'symbol', module: from.module, path: from.path ? `${from.path}.${name}` : name, text: name }, guards);
+            if (name) add(p, { kind: 'symbol', module: from.module, path: from.path ? `${from.path}.${name}` : name, text: name, open: from.open, whole: from.whole }, guards);
           }
         }
         break;
@@ -566,7 +584,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
           n = n.left;
         }
         const base = n.type === 'Identifier' && identifierType(n.name, ctx);
-        if (base?.t === 'ns') add(node, { kind: 'symbol', module: base.module, path: names.join('.') }, guards);
+        if (base?.t === 'ns') add(node, { kind: 'symbol', module: base.module, path: names.join('.'), type: true }, guards);
         break;
       }
       case 'MemberExpression':
@@ -577,7 +595,7 @@ export function scanScript(code, syntax, pack, program = parseSource(code, synta
         if (own?.t === 'sym') {
           // Only the longest chain is a fact: `Object3D.DefaultUp`, not also `Object3D`.
           const longer = isMember(parent) && parent.object === node && memberName(parent);
-          if (!longer && !attached.has(own.path.split('.')[0])) add(node, { kind: 'symbol', module: own.module, path: own.path }, guards);
+          if (!longer && !attached.has(own.path.split('.')[0])) add(node, { kind: 'symbol', module: own.module, path: own.path, open: own.open, whole: own.whole }, guards);
           break;
         }
         const owner = typeOf(node.object, ctx);

@@ -16,6 +16,11 @@
     "latestChecked": { "type": "string", "description": "Newest release the rules were reviewed against" },
     "versionLabel": { "type": "string", "description": "How to print a version, with {major}, {minor} and {patch}" },
     "revisionPrefix": { "type": "string", "description": "Turns r128 into 0.128.0" },
+    "addons": { "type": "string", "description": "First release in which 'three/addons/' works as a path" },
+    "extensible": { "type": "boolean", "description": "Scripts on a page add their own names to the global object, so unknown names there are not reported" },
+    "renamed": { "type": "object", "additionalProperties": { "type": "string" }, "description": "What to use instead of a name that is gone, for names without a rule of their own" },
+    "docs": { "type": "string", "description": "Link for names that no release has" },
+    "releaseNotes": { "type": "string", "description": "Link to the notes of a release, {label} is replaced by the version" },
     "versionInBuild": { "type": "string", "description": "Finds the version inside a copy of the library" },
     "modules": {
       "type": "array",

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { extract, isSupported } from './extract.js';
 import { checkFacts } from './match.js';
+import { checkNames } from './names.js';
 import { isCore, loadPacks, resolveModule } from './packs.js';
 import { ProjectVersions } from './project.js';
 import { parseSource, scanScript } from './scan-js.js';
@@ -9,6 +10,7 @@ import { compareVersions, parseVersion } from './version.js';
 
 export { loadPacks, preparePack } from './packs.js';
 export { checkFacts, stageAt } from './match.js';
+export { checkNames, loadNames } from './names.js';
 export { isSupported } from './extract.js';
 
 const IGNORE = /anachrolint-ignore(-next-line|-file)?(?:[ \t]+([\w/, -]+))?/;
@@ -115,6 +117,8 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
 
   const texts = files.filter(isSupported).map((file) => ({ file, text: fs.readFileSync(file, 'utf8'), parts: null }));
   for (const entry of texts) if (looksGenerated(entry.file, entry.text)) report.generated.push({ file: entry.file });
+  const attached = new Map(packs.map((pack) => [pack, attachedNames(pack, texts)]));
+  const aliased = new Map(packs.map((pack) => [pack, pack.library === 'three' && texts.some((t) => WEBGPU_AS_THREE.test(t.text)) ? 'webgpu' : null]));
   const skipped = new Set(report.generated.map((g) => g.file));
   for (const pack of packs.filter((p) => p.language === 'javascript')) {
     const scans = [];
@@ -156,13 +160,27 @@ export function checkFiles(files, { root = process.cwd(), packs = loadPacks(), v
         seenVersions.set(key, entry);
       }
       const ignored = ignoresIn(scan.text);
-      for (const finding of checkFacts(pack, found.version, scan.facts)) {
+      const byRule = checkFacts(pack, found.version, scan.facts);
+      const byName = checkNames(pack, found.version, scan.facts, { found: byRule, attached: attached.get(pack), aliased: aliased.get(pack), ownPaths: /page/.test(found.from) });
+      for (const finding of [...byRule, ...byName]) {
         if (!ignored(finding)) report.findings.push({ file: scan.file, library: pack.library, ...finding });
       }
     }
   }
   report.versions = [...seenVersions.values()];
   return report;
+}
+
+/** `"three": ".../three.webgpu.js"` in an import map, or `three: 'three/webgpu'` in the settings of a bundler. */
+const WEBGPU_AS_THREE = /\bthree\$?["'`]?\s*[:,]\s*[^\n]{0,120}?\bthree[./]webgpu\b/;
+
+/** Names that any script in the project adds to the library, as in `THREE.OrbitControls = ...`. */
+function attachedNames(pack, texts) {
+  const names = new Set();
+  if (!pack.globals.length) return names;
+  const adds = new RegExp(`\\b(?:${pack.globals.join('|')})(?:\\.(\\w+)|\\[\\s*['"](\\w+)['"]\\s*\\])(?:\\.\\w+)*\\s*=(?!=)`, 'g');
+  for (const { text } of texts) for (const [, a, b] of text.matchAll(adds)) names.add(a ?? b);
+  return names;
 }
 
 function nearestPage(pages, dir) {

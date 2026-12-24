@@ -4,42 +4,13 @@
 // versions off, the shipped files are not.
 //
 //   node scripts/verify-packs.mjs [library] [rule-id]
-import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { promisify } from 'node:util';
 import { loadPacks } from '../src/index.js';
 import { compareVersions } from '../src/version.js';
+import { download, releases } from './packages.mjs';
 
-const exec = promisify(execFile);
-const CACHE = path.resolve('.cache/packages');
 const [onlyLibrary, onlyRule] = process.argv.slice(2);
-
-async function releases(name) {
-  const res = await fetch(`https://registry.npmjs.org/${name}`, { headers: { accept: 'application/vnd.npm.install-v1+json' } });
-  if (!res.ok) throw new Error(`npm answered ${res.status} for ${name}`);
-  return Object.keys((await res.json()).versions).filter((v) => /^\d+\.\d+\.\d+$/.test(v)).sort(compareVersions);
-}
-
-const downloads = new Map();
-function download(name, version) {
-  const key = `${name}@${version}`;
-  if (!downloads.has(key)) downloads.set(key, fetchPackage(name, version));
-  return downloads.get(key);
-}
-
-async function fetchPackage(name, version) {
-  const dir = path.join(CACHE, name, version);
-  if (fs.existsSync(path.join(dir, 'package.json'))) return dir;
-  fs.mkdirSync(dir, { recursive: true });
-  const res = await fetch(`https://registry.npmjs.org/${name}/-/${name}-${version}.tgz`);
-  if (!res.ok) throw new Error(`npm answered ${res.status} for ${name}@${version}`);
-  const file = `${dir}.tgz`;
-  fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  await exec('tar', ['xzf', file, '-C', dir, '--strip-components=1']);
-  fs.rmSync(file);
-  return dir;
-}
 
 /** Names exported by the main ES module, for rules that match a plain symbol. */
 function exportsOf(dir) {
