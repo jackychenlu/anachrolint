@@ -73,6 +73,8 @@ test('names that only exist as TypeScript types are left alone', () => {
 test('scripts on a page may add their own names to THREE', () => {
   assert.deepEqual(brief('three', '0.128.0', `new THREE.OrbitControls(); new THREE.MeshLine(); new THREE.TextGeometry();`), []);
   assert.deepEqual(brief('three', '0.128.0', `new THREE.AgXToneMapping();`), ['missing THREE.AgXToneMapping']);
+  const typo = names('three', '0.128.0', `const THREE = require('three');\nnew THREE.Vector33();`);
+  assert.deepEqual([typo.length, typo[0].level, typo[0].fix], [1, 'warning', 'Did you mean Vector3?']);
   // With imports it is a mistake, unless a bundler points `three` at the page's own THREE.
   const code = `import * as THREE from 'three';\nnew THREE.OrbitControls();`;
   assert.equal(names('three', '0.128.0', code)[0].level, 'warning');

@@ -31,15 +31,15 @@ Every finding also links to the official note about the change. The rules are fi
 You need Node 20 or newer. In your project:
 
 ```
-npx github:jackychenlu/anachrolint
+npx --allow-git=root github:jackychenlu/anachrolint
 ```
 
-It is not on npm yet. To see it find something, clone this repository and run `npm install` and `npm run example`.
+npm 12 refuses packages from GitHub without that flag, older versions ignore it. It is not on npm yet. To see it find something, clone this repository and run `npm install` and `npm run example`.
 
 To let an assistant check its own work, add this to `AGENTS.md` or `CLAUDE.md`:
 
 ```
-After you edit three.js or Phaser code, run `npx github:jackychenlu/anachrolint --diff` and fix what it reports.
+After you edit three.js or Phaser code, run `npx --allow-git=root github:jackychenlu/anachrolint --diff` and fix what it reports.
 ```
 
 `--diff` only reports lines that changed since the last commit, so old problems stay out of the way.
@@ -96,7 +96,7 @@ The check against every name came later. On 1,035 other projects with 15,342 fil
 ## What it cannot do
 
 - For methods and properties of objects it only knows the changes in its rules. No findings does not mean the code is up to date.
-- On a page with a global `THREE`, other scripts can add names to it, so names that three.js never had are not reported there.
+- With a global `THREE` or `require('three')`, other scripts can add names, so a name that three.js never had is only reported there, as a warning, when it looks like a typing mistake.
 - Names that are only used as TypeScript types are left to the compiler.
 - Types are followed inside one file. `this.boss.setTintFill()` is caught by its unusual name, a common name like `encoding` on an unknown object is not reported.
 - Phaser 2 is not covered, and neither are three.js releases before r90.

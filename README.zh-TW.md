@@ -31,15 +31,15 @@ examples/three-new/loader.js
 需要 Node 20 以上。在你的專案裡執行：
 
 ```
-npx github:jackychenlu/anachrolint
+npx --allow-git=root github:jackychenlu/anachrolint
 ```
 
-目前還沒放上 npm。想先看它抓到東西的樣子，可以把這個 repo 抓下來，執行 `npm install` 和 `npm run example`。
+npm 12 沒有這個參數就不會安裝 GitHub 上的套件，舊版 npm 會直接忽略它。目前還沒放上 npm。想先看它抓到東西的樣子，可以把這個 repo 抓下來，執行 `npm install` 和 `npm run example`。
 
 想讓 AI 助手自己檢查，就把這段加進 `AGENTS.md` 或 `CLAUDE.md`：
 
 ```
-After you edit three.js or Phaser code, run `npx github:jackychenlu/anachrolint --diff` and fix what it reports.
+After you edit three.js or Phaser code, run `npx --allow-git=root github:jackychenlu/anachrolint --diff` and fix what it reports.
 ```
 
 `--diff` 只回報上次 commit 之後改過的行，舊問題不會一起跳出來。
@@ -96,7 +96,7 @@ three.js 有 32 條（查到 r188），Phaser 3 和 4 有 27 條（查到 4.3）
 ## 做不到的事
 
 - 物件的方法和屬性，它只認得規則裡有的改動。沒有回報，不代表程式碼都是新寫法。
-- 網頁用全域的 `THREE` 時，其他 script 可以往裡面加名稱，所以 three.js 從來沒有的名稱在那裡不會回報。
+- 用全域的 `THREE` 或 `require('three')` 時，其他 script 可以往裡面加名稱，所以 three.js 從來沒有的名稱，在那裡只有看起來像打錯字才會以警告回報。
 - 只當成 TypeScript 型別使用的名稱交給編譯器檢查。
 - 只能在同一個檔案裡追蹤型別。`this.boss.setTintFill()` 因為名字特別所以抓得到，但不明物件上的 `encoding` 這種常見名字不會回報。
 - 不支援 Phaser 2，也不支援 r90 之前的 three.js。

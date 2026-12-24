@@ -213,7 +213,8 @@ export function checkNames(pack, version, facts, { found = [], attached = new Se
         if (module === '' && aliased && inside(modules.get(aliased)?.get(name)?.spans ?? [], at)) break;
         const addOn = table.places.get(steps[0])?.some((p) => p.module.startsWith('examples/'));
         // Scripts on a page add their own names to THREE, so only names that were once built in count there.
-        if (fact.open && pack.extensible && (verdict.stage === 'unknown' || addOn || table.scripts.has(steps[0]))) break;
+        // A name that looks like a typing mistake is worth a warning all the same.
+        if (fact.open && pack.extensible && (addOn || table.scripts.has(steps[0]) || (verdict.stage === 'unknown' && !similar(names, name, verdict.i)))) break;
         // A bundler can be told to use the page's global THREE for imports too, with everything the old scripts put on it.
         const fromScript = module === '' && verdict.stage === 'unknown' && steps.length === 1 && table.scripts.has(name) && inside([[0, table.scriptsUntil]], at);
         report(fact, 'unknown-name', verdict, { sure: (!fact.open || verdict.stage !== 'unknown') && !fromScript, version: v, fix: advice(module, name, verdict) });
